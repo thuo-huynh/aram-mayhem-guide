@@ -1,13 +1,13 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { plain } from '../lib/text.mjs';
+import { matchRank } from '../lib/text.mjs';
 import Tip from './tip';
 
 export default function AugmentTable({ rows, rarities }) {
   const [rarity, setRarity] = useState('all');
   const [q, setQ] = useState('');
-  const shown = rows.filter(a => (rarity === 'all' || a.rarity === rarity) && plain(a.name).includes(plain(q)));
+  const shown = rows.filter(a => (rarity === 'all' || a.rarity === rarity) && matchRank(a.name, q) >= 0);
   return (
     <>
       <div className="filters">

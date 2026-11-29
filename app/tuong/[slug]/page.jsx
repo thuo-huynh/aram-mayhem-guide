@@ -3,6 +3,8 @@ import { gradeOf } from '../../../lib/build.mjs';
 import { STYLES } from '../../../lib/styles.mjs';
 import AugmentTable from '../../augment-table';
 import Picker from '../../picker';
+import { Remember } from '../../recent';
+import WakeLock from '../../wake-lock';
 import Tip from '../../tip';
 import { AugmentList, AugmentName, Grade, Hex, Nav, RARITY, Stat, count, pct, site } from '../../ui';
 
@@ -65,7 +67,12 @@ export default async function Champion({ params }) {
         </div>
       </header>
 
+      <p className="muted">Mọi số % trên trang là <strong>tỉ lệ thắng</strong>, không phải tỉ lệ được chọn. Chữ bậc S+ đến D so với tỉ lệ thắng trung bình {pct(c.winRate)} của {c.name}: cao hơn là bậc trên.</p>
+      <Remember slug={c.slug} />
+      <WakeLock />
+
       <Picker
+        key={`picker-${c.slug}`}
         champion={c.name}
         base={c.winRate}
         own={Object.fromEntries(c.all.map(({ id, winRate, games }) => [id, { winRate, games }]))}
@@ -83,7 +90,7 @@ export default async function Champion({ params }) {
 
       <section className="picks">
         <h2>Lõi nên lấy</h2>
-        {best.length > 0 && <p className="muted">Tốt nhất: {best.join(', ')}. Chữ bậc so với tỉ lệ thắng trung bình của {c.name}.</p>}
+        {best.length > 0 && <p className="muted">Tốt nhất: {best.join(', ')}. % là tỉ lệ thắng của {c.name} khi kết thúc trận có lõi đó.</p>}
         {Object.entries(RARITY).map(([r, label]) => (
           <div key={r} className={r}>
             <h3 className="flag">{label}</h3>
@@ -102,12 +109,17 @@ export default async function Champion({ params }) {
         ))}
       </section>
 
-      <section className="styles">
+      <section className="styles" key={`styles-${c.slug}`}>
         <h2>Theo lối chơi</h2>
+        {c.mainStyle && (
+          <p className="muted">
+            Lối của {c.name}: <strong>{STYLES[c.mainStyle][0]}</strong>, tức lối người chơi tướng này chọn nhiều hơn hẳn so với mặt bằng. Bấm nút khác để xem lối khác.
+          </p>
+        )}
         <fieldset className="chips" aria-label="Lối chơi">
           {[['none', ['Ẩn']], ...Object.entries(STYLES)].map(([key, [label]]) => (
             <label key={key}>
-              <input type="radio" name="style" value={key} defaultChecked={key === 'none'} />
+              <input type="radio" name="style" value={key} defaultChecked={key === (c.mainStyle ?? 'none')} />
               {label}
             </label>
           ))}
@@ -123,6 +135,7 @@ export default async function Champion({ params }) {
       <div className="columns">
         <section>
           <h2>Phép bổ trợ</h2>
+          <p className="muted">% thắng của các trận dùng cặp phép đó.</p>
           {!c.spells.length && <p className="muted">Chưa đủ số trận.</p>}
           {c.spells.length > 0 && <p className="muted">Nên lấy {spellNames(c.spells[0])}.</p>}
           <ul className="rows">
@@ -140,6 +153,7 @@ export default async function Champion({ params }) {
         </section>
         <section>
           <h2>Giày</h2>
+          <p className="muted">% thắng của các trận mà lúc kết thúc có đôi giày đó.</p>
           {!c.boots.length && <p className="muted">Chưa đủ số trận.</p>}
           {c.boots.length > 0 && <p className="muted">Thắng nhiều nhất khi có {site.items[c.boots[0].id].name}.</p>}
           <ul className="rows">
@@ -159,7 +173,7 @@ export default async function Champion({ params }) {
 
       <section>
         <h2>Trang bị cốt lõi</h2>
-        {c.builds.length > 0 && <p className="muted">Ba món đầu theo thứ tự, số liệu bản {c.buildsPatch}.</p>}
+        {c.builds.length > 0 && <p className="muted">Ba món đầu theo thứ tự; % thắng của các trận đã lên đủ ba món đó. Số liệu bản {c.buildsPatch}.</p>}
         {!c.builds.length && <p className="muted">Chưa có dữ liệu trang bị cho tướng này.</p>}
         <ul className="rows">
           {c.builds.map(b => (
@@ -173,6 +187,7 @@ export default async function Champion({ params }) {
 
       <section>
         <h2>Mọi lõi của {c.name}</h2>
+        <p className="muted">% thắng của {c.name} khi kết thúc trận có lõi đó.</p>
         <AugmentTable
           rarities={RARITY}
           rows={c.all.map(a => {

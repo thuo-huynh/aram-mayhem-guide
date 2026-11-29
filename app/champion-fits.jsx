@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { gradeOf } from '../lib/build.mjs';
-import { plain } from '../lib/text.mjs';
+import { matchRank } from '../lib/text.mjs';
 
 const SORTS = { gain: 'Mức tăng', winRate: 'Tỉ lệ thắng', games: 'Số trận' };
 
@@ -12,7 +12,7 @@ export default function ChampionFits({ rows }) {
   const [q, setQ] = useState('');
   const shown = rows
     .map(r => ({ ...r, gain: r.winRate - r.base }))
-    .filter(r => plain(r.name).includes(plain(q)))
+    .filter(r => matchRank(r.name, q) >= 0)
     .sort((a, b) => b[sort] - a[sort]);
   return (
     <>

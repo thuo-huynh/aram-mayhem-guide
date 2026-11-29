@@ -1,11 +1,13 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { plain } from '../lib/text.mjs';
+import { search } from '../lib/text.mjs';
 
 export default function Search({ champions }) {
   const [q, setQ] = useState('');
-  const shown = champions.filter(c => plain(c.name).includes(plain(q)) || c.slug.includes(plain(q)));
+  // The second argument lets English ids match too ("monkeyking" for Ngộ Không).
+  const named = search(champions, q);
+  const shown = [...named, ...search(champions.filter(c => !named.includes(c)), q, c => c.slug)];
   return (
     <>
       <label className="search">

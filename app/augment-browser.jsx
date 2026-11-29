@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { plain } from '../lib/text.mjs';
+import { matchRank, plain } from '../lib/text.mjs';
 import Tip from './tip';
 
 const SORTS = { winRate: 'Tỉ lệ thắng', champions: 'Số tướng', games: 'Số trận' };
@@ -15,7 +15,7 @@ export default function AugmentBrowser({ rows, rarities }) {
   const needle = plain(q);
   const few = a => a.games < MIN_GAMES;
   const shown = rows
-    .filter(a => (rarity === 'all' || a.rarity === rarity) && (plain(a.name).includes(needle) || plain(a.desc).includes(needle)))
+    .filter(a => (rarity === 'all' || a.rarity === rarity) && (matchRank(a.name, q) >= 0 || plain(a.desc).includes(needle)))
     .sort((a, b) => few(a) - few(b) || (b[sort] ?? 0) - (a[sort] ?? 0));
   return (
     <>

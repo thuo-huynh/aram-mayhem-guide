@@ -10,7 +10,7 @@ export default function Augments() {
       <Nav active="/loi" />
       <header>
         <h1>Lõi mạnh nhất</h1>
-        <p className="muted">Tính chung mọi tướng; lõi dưới 10.000 trận xếp cuối. Bấm tên lõi để xem tướng nào nên lấy.</p>
+        <p className="muted">Số % là tỉ lệ thắng của người có lõi đó khi kết thúc trận, gộp mọi tướng (không phải tỉ lệ được chọn). Lõi dưới 10.000 trận xếp cuối vì số liệu dễ dao động. Bấm tên lõi để xem tướng nào nên lấy.</p>
       </header>
       <AugmentBrowser rows={rows} rarities={RARITY} />
     </>

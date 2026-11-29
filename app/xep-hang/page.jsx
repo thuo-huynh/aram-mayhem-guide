@@ -10,7 +10,7 @@ export default function TierList() {
       <Nav active="/xep-hang" />
       <header>
         <h1>Xếp hạng tướng</h1>
-        <p className="muted">Bậc theo tỉ lệ thắng.</p>
+        <p className="muted">Số % dưới mỗi tướng là tỉ lệ thắng của tướng đó (không phải tỉ lệ được chọn). Bậc S–D chia theo số này.</p>
       </header>
       {TIERS.map(([tier, rule, color]) => {
         const list = site.champions.filter(c => c.tier === tier);

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import site from '../data/site.json';
+import Switcher from './switcher';
 import Tip from './tip';
 
 export { site };
@@ -7,12 +8,18 @@ export const RARITY = { silver: 'Bạc', gold: 'Vàng', prismatic: 'Kim Cương'
 export const pct = w => (w * 100).toFixed(1) + '%';
 export const count = n => n.toLocaleString('vi-VN');
 
+// Just what the champion switcher and the recent row need.
+export const championIndex = site.champions
+  .map(({ id, slug, name }) => ({ id, slug, name }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+
 export function Nav({ active }) {
   return (
     <nav className="nav" aria-label="Mục chính">
       {[['/', 'Tướng'], ['/xep-hang', 'Xếp hạng'], ['/loi', 'Lõi']].map(([href, label]) => (
         <Link key={href} href={href} aria-current={active === href ? 'page' : undefined}>{label}</Link>
       ))}
+      <Switcher champions={championIndex} />
     </nav>
   );
 }

@@ -1,5 +1,6 @@
+import { Recent } from './recent';
 import Search from './search';
-import { Nav, site } from './ui';
+import { Nav, championIndex, site } from './ui';
 
 export default function Home() {
   const champions = site.champions
@@ -10,8 +11,9 @@ export default function Home() {
       <Nav active="/" />
       <header>
         <h1>ARAM Hỗn Loạn</h1>
-        <p className="muted">Chọn tướng để xem lõi mạnh nhất.</p>
+        <p className="muted">Chọn tướng để xem lõi mạnh nhất. Số % dưới mỗi tướng là tỉ lệ thắng của tướng đó (không phải tỉ lệ được chọn).</p>
       </header>
+      <Recent champions={championIndex} />
       <Search champions={champions} />
     </>
   );

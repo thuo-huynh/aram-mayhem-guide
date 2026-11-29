@@ -9,7 +9,11 @@ const body = Be_Vietnam_Pro({ weight: ['400', '600'], subsets: ['latin', 'vietna
 export const metadata = {
   title: { default: 'ARAM Hỗn Loạn — chọn lõi theo tướng', template: '%s | ARAM Hỗn Loạn' },
   description: 'Lõi, trang bị và phép bổ trợ có tỉ lệ thắng cao nhất trong ARAM Hỗn Loạn.',
+  icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-180.png' },
+  appleWebApp: { capable: true, title: 'Hỗn Loạn', statusBarStyle: 'black' },
 };
+
+export const viewport = { themeColor: '#090d14' };
 
 export default function Layout({ children }) {
   return (

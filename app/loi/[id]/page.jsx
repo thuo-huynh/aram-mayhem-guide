@@ -51,7 +51,7 @@ export default async function Augment({ params }) {
           </p>
         </div>
       </header>
-      <p className="muted">Xếp theo mức tỉ lệ thắng của tướng tăng hay giảm khi có lõi này, so với trung bình của chính tướng đó. Đã ẩn mẫu ít. Đây là tương quan, không chắc lõi làm nên chênh lệch.</p>
+      <p className="muted">Số % là tỉ lệ thắng của tướng khi có lõi này; số "điểm" là chênh lệch so với tỉ lệ thắng trung bình của tướng đó. Xếp theo mức tỉ lệ thắng của tướng tăng hay giảm khi có lõi này, so với trung bình của chính tướng đó. Đã ẩn mẫu ít. Đây là tương quan, không chắc lõi làm nên chênh lệch.</p>
       <div className="columns">
         <section>
           <h2>Tướng nên lấy</h2>

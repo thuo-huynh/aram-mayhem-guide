@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { gradeOf } from '../lib/build.mjs';
 import { rankOffered } from '../lib/pick.mjs';
-import { plain } from '../lib/text.mjs';
+import { plain, search } from '../lib/text.mjs';
 
 const pct = w => (w * 100).toFixed(1) + '%';
 
@@ -22,7 +22,7 @@ export default function Picker({ augments, own, champion, base }) {
   // The three offers always share one rarity.
   const rarity = byId[picked[0]]?.rarity;
   const matches = plain(q)
-    ? augments.filter(a => !picked.includes(a.id) && (!rarity || a.rarity === rarity) && plain(a.name).includes(plain(q))).slice(0, 6)
+    ? search(augments.filter(a => !picked.includes(a.id) && (!rarity || a.rarity === rarity)), q).slice(0, 6)
     : [];
   const { ranked, tie } = rankOffered(picked, own);
   const add = id => { setPicked([...picked, id]); setQ(''); };
@@ -30,6 +30,7 @@ export default function Picker({ augments, own, champion, base }) {
   return (
     <section className="picker panel">
       <h2>Đang được chọn gì?</h2>
+      <p className="muted">% là tỉ lệ thắng của {champion} khi có lõi đó.</p>
       {picked.length < 3 && (
         <form onSubmit={e => { e.preventDefault(); if (matches[0]) add(matches[0].id); }}>
           <input type="search" value={q} onChange={e => setQ(e.target.value)} enterKeyHint="done"
