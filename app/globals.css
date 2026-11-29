@@ -129,3 +129,19 @@ h3 { margin: 8px 0 0; }
 .augment-head { display: flex; gap: 16px; align-items: center; padding: 16px; border-color: var(--rarity); }
 .augment-head p { margin: 8px 0 0; }
 .fits a.pair { flex: 1; min-width: 0; color: var(--ink); text-decoration: none; min-height: 48px; }
+
+.picker { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-color: var(--accent); }
+.picker h2 { margin: 0; }
+.picker input { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--muted); border-radius: 6px; background: var(--bg); color: var(--ink); font: 400 16px var(--body), sans-serif; }
+.picker button { color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font: 600 14px var(--body), sans-serif; cursor: pointer; }
+.suggest, .verdict, .browse { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.suggest button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 8px; text-align: left; }
+.verdict li { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.verdict li.best { border: 2px solid var(--accent); }
+.verdict .text, .browse .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.verdict .best .flag { color: var(--accent); }
+.picker .remove { width: 44px; height: 44px; flex: none; font-size: 22px; }
+.picker .reset { min-height: 44px; }
+.browse { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.browse li { display: flex; align-items: center; gap: 10px; padding: 10px; }
+.all a.name { color: var(--ink); text-decoration: none; }

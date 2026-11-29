@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { gradeOf } from '../../../lib/build.mjs';
 import { STYLES } from '../../../lib/styles.mjs';
 import AugmentTable from '../../augment-table';
+import Picker from '../../picker';
 import Tip from '../../tip';
 import { AugmentList, AugmentName, Grade, Hex, Nav, RARITY, Stat, count, pct, site } from '../../ui';
 
@@ -63,6 +64,13 @@ export default async function Champion({ params }) {
           <span className="stat big"><b>{pct(c.winRate)}</b><small>tỉ lệ thắng</small></span>
         </div>
       </header>
+
+      <Picker
+        champion={c.name}
+        base={c.winRate}
+        own={Object.fromEntries(c.all.map(({ id, winRate, games }) => [id, { winRate, games }]))}
+        augments={Object.entries(site.augments).map(([id, { name, rarity }]) => ({ id, name, rarity, overall: site.augmentStats[id].winRate }))}
+      />
 
       <section className="skills" aria-label="Kỹ năng">
         {c.skills.map(s => (

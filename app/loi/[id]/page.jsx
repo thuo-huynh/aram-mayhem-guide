@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import ChampionFits from '../../champion-fits';
 import { gradeOf } from '../../../lib/build.mjs';
-import { Grade, Hex, Nav, RARITY, Stat, pct, site } from '../../ui';
+import { Grade, Hex, Nav, RARITY, Stat, count, pct, site } from '../../ui';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(site.augments).map(id => ({ id }));
@@ -34,7 +35,8 @@ function Champions({ list }) {
 export default async function Augment({ params }) {
   const { id } = await params;
   const { name, desc, rarity } = site.augments[id];
-  const { best, worst } = site.augmentFits[id];
+  const { all, best, worst } = site.augmentFits[id];
+  const stats = site.augmentStats[id];
   return (
     <>
       <Nav />
@@ -44,6 +46,9 @@ export default async function Augment({ params }) {
           <h1>{name}</h1>
           <span className="flag">{RARITY[rarity]}</span>
           <p>{desc || 'Chưa có mô tả.'}</p>
+          <p className="muted">
+            {stats.winRate === undefined ? 'Chưa có số liệu' : `Thắng chung ${pct(stats.winRate)}`} · {count(stats.games)} trận · {stats.champions} tướng đủ số liệu
+          </p>
         </div>
       </header>
       <p className="muted">Xếp theo mức tỉ lệ thắng của tướng tăng hay giảm khi có lõi này, so với trung bình của chính tướng đó. Đã ẩn mẫu ít. Đây là tương quan, không chắc lõi làm nên chênh lệch.</p>
@@ -57,6 +62,13 @@ export default async function Augment({ params }) {
           {worst.length ? <Champions list={worst} /> : <p className="muted">Chưa có tướng nào đủ số trận và thắng thấp hơn trung bình khi lấy lõi này.</p>}
         </section>
       </div>
+      <section>
+        <h2>Mọi tướng</h2>
+        <ChampionFits rows={all.map(h => {
+          const { id: champion, slug, name: championName, winRate: base } = byId[h.champion];
+          return { id: champion, slug, name: championName, base, winRate: h.winRate, games: h.games };
+        })} />
+      </section>
     </>
   );
 }

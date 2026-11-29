@@ -40,3 +40,13 @@ npx vercel --prod
 ## Lối chơi
 
 Nhãn lối chơi được đoán từ tên và mô tả lõi trong `lib/styles.mjs`. Lõi bị gắn sai hoặc thiếu thì thêm vào `OVERRIDES` trong file đó, rồi chạy lại `npm run data`.
+
+## Tự cập nhật mỗi ngày
+
+GitHub Actions (`.github/workflows/refresh.yml`) gọi một Deploy Hook của Vercel lúc 05:00 giờ Việt Nam để build lại với số liệu mới. Thiết lập một lần:
+
+1. Trên Vercel: project `aram-mayhem-guide` → Settings → Git → Deploy Hooks → tạo hook cho nhánh `main`, rồi sao chép địa chỉ.
+2. Trên GitHub: repo → Settings → Secrets and variables → Actions → New repository secret, tên `VERCEL_DEPLOY_HOOK`, giá trị là địa chỉ vừa chép. Không dán địa chỉ này vào code hay chat: ai có nó đều kích hoạt build được.
+3. Thử ngay: tab Actions → Refresh data → Run workflow, rồi xem bản deploy mới trên Vercel.
+
+GitHub tự tắt lịch nếu repo công khai không có hoạt động trong 60 ngày; repo riêng tư không bị.

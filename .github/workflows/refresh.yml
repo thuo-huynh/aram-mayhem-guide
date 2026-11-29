@@ -1,0 +1,20 @@
+name: Refresh data
+
+# Rebuilds the site once a day so it picks up the newest stats.
+on:
+  schedule:
+    - cron: '0 22 * * *' # 05:00 Vietnam time
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::error::Secret VERCEL_DEPLOY_HOOK is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null
