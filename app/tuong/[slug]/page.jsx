@@ -102,6 +102,24 @@ export default async function Champion({ params }) {
         ))}
       </section>
 
+      <section className="styles">
+        <h2>Theo lối chơi</h2>
+        <fieldset className="chips" aria-label="Lối chơi">
+          {[['none', ['Ẩn']], ...Object.entries(STYLES)].map(([key, [label]]) => (
+            <label key={key}>
+              <input type="radio" name="style" value={key} defaultChecked={key === 'none'} />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        {Object.entries(STYLES).map(([key, [label]]) => (
+          <div key={key} data-style={key}>
+            <p className="muted">Lõi thuộc lối {label.toLowerCase()} mà {c.name} thắng nhiều nhất. Từng lõi tính riêng, không phải combo.</p>
+            <AugmentList list={c.styles[key]} showRarity />
+          </div>
+        ))}
+      </section>
+
       <div className="columns">
         <section>
           <h2>Phép bổ trợ</h2>
@@ -151,24 +169,6 @@ export default async function Champion({ params }) {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="styles">
-        <h2>Theo lối chơi</h2>
-        <fieldset className="chips" aria-label="Lối chơi">
-          {[['none', ['Ẩn']], ...Object.entries(STYLES)].map(([key, [label]]) => (
-            <label key={key}>
-              <input type="radio" name="style" value={key} defaultChecked={key === 'none'} />
-              {label}
-            </label>
-          ))}
-        </fieldset>
-        {Object.entries(STYLES).map(([key, [label]]) => (
-          <div key={key} data-style={key}>
-            <p className="muted">Lõi thuộc lối {label.toLowerCase()} mà {c.name} thắng nhiều nhất. Từng lõi tính riêng, không phải combo.</p>
-            <AugmentList list={c.styles[key]} showRarity />
-          </div>
-        ))}
       </section>
 
       <section>
