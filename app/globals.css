@@ -145,3 +145,7 @@ h3 { margin: 8px 0 0; }
 .browse { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .browse li { display: flex; align-items: center; gap: 10px; padding: 10px; }
 .all a.name { color: var(--ink); text-decoration: none; }
+
+/* The name takes the free space, so grade and win rate line up across rows. */
+.rows li > :first-child { flex: 1; min-width: 0; }
+.rows .stat { min-width: 92px; }
