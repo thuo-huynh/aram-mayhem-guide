@@ -1,0 +1,122 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Artboard-7phz.dc.html": {
+   "h": 600,
+   "handmade": true,
+   "page": "page-z96jx1",
+   "title": "Artboard 1",
+   "w": 800,
+   "x": 0,
+   "y": 0
+  },
+  "ChampionDesktop.dc.html": {
+   "expand": "fill",
+   "h": 1380,
+   "is_interactive": true,
+   "title": "Tướng · máy tính",
+   "w": 1280,
+   "x": 1360,
+   "y": 2700
+  },
+  "Home.dc.html": {
+   "h": 1100,
+   "is_interactive": true,
+   "title": "Trang chủ · điện thoại",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "HomeDesktop.dc.html": {
+   "expand": "fill",
+   "h": 800,
+   "is_interactive": true,
+   "title": "Trang chủ · máy tính",
+   "w": 1280,
+   "x": 0,
+   "y": 2700
+  },
+  "Main.dc.html": {
+   "h": 1560,
+   "is_interactive": true,
+   "title": "Tướng · điện thoại",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "TierList.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 2500,
+   "title": "Xếp hạng · điện thoại",
+   "is_interactive": true
+  },
+  "Augments.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 2200,
+   "title": "Bảng lõi · điện thoại",
+   "is_interactive": true
+  },
+  "TierListDesktop.dc.html": {
+   "x": 2720,
+   "y": 2700,
+   "w": 1280,
+   "h": 1100,
+   "title": "Xếp hạng · máy tính",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AugmentsDesktop.dc.html": {
+   "x": 4080,
+   "y": 2700,
+   "w": 1280,
+   "h": 1000,
+   "title": "Bảng lõi · máy tính",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-29T02:58:27.325Z",
+  "v": 1
+ },
+ "designSystems": [
+  {
+   "artifact": "https://claude.ai/artifact/2EJFmY3qwseZVKH6NS5waf",
+   "copiedAt": "2026-11-29T02:58:27.325Z",
+   "namespace": "aramhonloan",
+   "title": "ARAM Hỗn Loạn Design System",
+   "version": null
+  }
+ ],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {},
+ "order": [
+  "Main.dc.html",
+  "Home.dc.html",
+  "HomeDesktop.dc.html",
+  "ChampionDesktop.dc.html",
+  "Artboard-7phz.dc.html",
+  "TierList.dc.html",
+  "Augments.dc.html",
+  "TierListDesktop.dc.html",
+  "AugmentsDesktop.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
+  },
+  {
+   "id": "page-z96jx1",
+   "name": "Page 2"
+  }
+ ],
+ "title": "ARAM Hỗn Loạn — Màn hình"
+}
