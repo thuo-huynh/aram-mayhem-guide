@@ -13,7 +13,7 @@ Không đọc 3 thẻ đang được đưa ra, không gợi ý "nên lấy", kh�
 - Game để chế độ **Borderless** (không viền); ở Fullscreen overlay không hiện.
 - `Ctrl+Shift+A`: chuyển vòng đầy đủ → gọn (một hàng: tướng, ba món, giày) → ẩn → đầy đủ.
 - `Ctrl+Shift+S`: đổi lối chơi; app nhớ lối đã chọn cho từng tướng.
-- `Ctrl+Shift+D`: chế độ chỉnh vị trí. Kéo khung, rồi Enter hoặc Esc để xong; sau đó bấm chuột vào game một lần để game nhận lại bàn phím. Ngoài chế độ này, chuột bấm xuyên qua khung vào game.
+- `Ctrl+Shift+D`: chế độ tương tác. Kéo khung để đổi vị trí, rê chuột lên một lõi để xem mô tả, rồi Enter hoặc Esc để xong; sau đó bấm chuột vào game một lần để game nhận lại bàn phím. Ngoài chế độ này, chuột bấm xuyên qua khung vào game.
 
 ## Chạy khi phát triển
 

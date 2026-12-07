@@ -26,18 +26,23 @@
     return keys.includes(saved) ? saved : c.mainStyle ?? keys[0];
   }
 
-  function augmentRow(tag, cls, list) {
-    const items = list.map(a => `
-      <div class="aug ${esc(state.data.augments[a.id].rarity)}">
+  // One augment per line: icon, name, grade. The description shows on hover in interactive mode.
+  function augmentList(tag, cls, list) {
+    const rows = list.map(a => {
+      const aug = state.data.augments[a.id];
+      return `<li class="arow ${esc(aug.rarity)}">
         <div class="hex"><span><img src="${esc(state.base)}/img/augment/${esc(a.id)}.png" alt=""></span></div>
+        <span class="aname">${esc(aug.name)}</span>
         <span class="grade ${esc(a.grade.replace('+', 'p'))}">${esc(a.grade)}</span>
-      </div>`).join('');
-    return `<div class="augs"><span class="tag ${cls}">${tag}</span>${items || '<span class="small">Chưa đủ số trận</span>'}</div>`;
+        <small class="desc">${esc(aug.desc || 'Chưa có mô tả.')}</small>
+      </li>`;
+    }).join('');
+    return `<div class="augs"><span class="tag ${cls}">${tag}</span><ul>${rows || '<li class="small">Chưa đủ số trận</li>'}</ul></div>`;
   }
 
   function render() {
     document.body.classList.toggle('editing', state.editing);
-    const hint = state.editing ? '<div class="edit-hint">Kéo để đặt · Enter để lưu</div>' : '';
+    const hint = state.editing ? '<div class="edit-hint">Kéo để đặt · rê lên lõi để xem mô tả · Enter để xong</div>' : '';
     // "Hidden" leaves the window open but empty; a short notice says how to bring it back.
     if (state.view === 'hidden' && !state.editing) {
       app.innerHTML = state.toast ? '<div class="pill">Đã ẩn · <b>Ctrl+Shift+A</b> để hiện</div>' : '';
@@ -85,10 +90,10 @@
           <span class="label grow">Lối chơi</span>
           <span class="chip">${esc(d.styleNames[style])} · ${styleKeys().indexOf(style) + 1}/${styleKeys().length}</span>
         </div>
-        ${augmentRow('Lõi lối này', '', c.styles[style])}
+        ${augmentList('Lõi lối này', '', c.styles[style])}
         <div class="rule"></div>
         <div class="row"><span class="label grow">Lõi hợp nhất</span><span class="small">bậc so với ${esc(c.name)}</span></div>
-        ${RARITY_ORDER.map(r => augmentRow(RARITY_NAME[r], r, c.rarities[r])).join('')}
+        ${RARITY_ORDER.map(r => augmentList(RARITY_NAME[r], r, c.rarities[r])).join('')}
       </div>${hint}`;
   }
 
