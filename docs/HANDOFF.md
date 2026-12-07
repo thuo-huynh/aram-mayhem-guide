@@ -179,4 +179,4 @@ Issue đang mở: #18 (lỗi: overlay hiện build ở mọi hàng chờ), #19 (
 - Phát hành bản overlay mới (trên Windows):
   1. Tăng `version` trong `apps/desktop/src-tauri/tauri.conf.json`.
   2. `npm run desktop:package`: ra bộ cài `bundle/nsis/*-setup.exe` (cài cho người dùng hiện tại, không cần admin) và `bundle/msi/*.msi`, kèm `aram-overlay.exe` chạy trực tiếp, trong `apps/desktop/src-tauri/target/release/`. Tên publisher phải không dấu, vì MSI không nhận chữ tiếng Việt.
-  3. Đổi tên file cho khỏi dấu cách (ví dụ `ARAM-Hon-Loan-Overlay_X.Y.Z_x64-setup.exe`), rồi `gh release create overlay-vX.Y.Z <các file> --draft`. Chỉ bỏ `--draft` (hoặc `gh release edit ... --draft=false`) sau khi Riot duyệt.
+  3. Đổi tên file cho khỏi dấu cách (ví dụ `ARAM-Hon-Loan-Overlay_X.Y.Z_x64-setup.exe`), rồi `gh release create overlay-vX.Y.Z <các file> --draft`. Chỉ bỏ `--draft` (hoặc `gh release edit ... --draft=false`) sau khi Riot duyệt. Khi sửa ghi chú hay thay file của release nháp bằng `gh release edit`, luôn thêm `--draft=true`: thiếu cờ này, `gh` công khai release luôn (đã xảy ra một lần, ngày 2026-12-07).
