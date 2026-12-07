@@ -1,0 +1,30 @@
+# Overlay ARAM Hỗn Loạn (Windows)
+
+App nhỏ chạy cạnh game. Khi bạn vào trận, khung ở góc màn hình hiện build soạn sẵn của tướng bạn đang chơi: bộ ba trang bị, giày, phép, lối chơi và lõi hợp nhất (chỉ chữ bậc).
+
+Chỉ dùng thử trên máy của bạn. Chưa phát cho người khác cho đến khi đăng ký và được Riot duyệt.
+
+## Không làm
+
+Không đọc 3 thẻ đang được đưa ra, không gợi ý "nên lấy", không hiện tỉ lệ thắng của lõi, không đổi theo diễn biến trận, không đọc bộ nhớ game. Tướng lấy từ Live Client Data API chính thức của Riot (`https://127.0.0.1:2999`).
+
+## Dùng
+
+- Game để chế độ **Borderless** (không viền); ở Fullscreen overlay không hiện.
+- `Ctrl+Shift+A`: chuyển vòng đầy đủ → gọn (một hàng: tướng, ba món, giày) → ẩn → đầy đủ.
+- `Ctrl+Shift+S`: đổi lối chơi; app nhớ lối đã chọn cho từng tướng.
+- `Ctrl+Shift+D`: chế độ chỉnh vị trí. Kéo khung, rồi Enter hoặc Esc để xong; sau đó bấm chuột vào game một lần để game nhận lại bàn phím. Ngoài chế độ này, chuột bấm xuyên qua khung vào game.
+
+## Chạy khi phát triển
+
+Cần Rust (rustup) và Visual Studio Build Tools (C++).
+
+```
+cd desktop
+npm install
+npx tauri dev
+```
+
+Thử khi không có trận: đặt `ARAM_FAKE_CHAMPION=Alistar`. Đổi nguồn số liệu: `ARAM_DATA_URL=http://localhost:3000/overlay.json` (sau `npm run data` và `npm run dev` ở thư mục gốc). Mặc định app đọc `overlay.json` trên web công khai.
+
+Test: `cargo test` trong `desktop/src-tauri`.

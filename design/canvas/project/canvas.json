@@ -78,6 +78,20 @@
    "title": "Bảng lõi · máy tính",
    "is_interactive": true,
    "expand": "fill"
+  },
+  "OverlayGame.dc.html": {
+   "x": 0,
+   "y": 4200,
+   "w": 1280,
+   "h": 720,
+   "title": "Overlay · trong trận"
+  },
+  "OverlayStates.dc.html": {
+   "x": 1360,
+   "y": 4200,
+   "w": 1280,
+   "h": 420,
+   "title": "Overlay · trạng thái"
   }
  },
  "createdOnFiles": {
@@ -96,7 +110,15 @@
  "launch": {
   "view": "canvas"
  },
- "notes": {},
+ "notes": {
+  "overlay": {
+   "x": 0,
+   "y": 3960,
+   "text": "Overlay trong game (app Windows)",
+   "kind": "title1",
+   "maxW": 2640
+  }
+ },
  "order": [
   "Main.dc.html",
   "Home.dc.html",
@@ -106,7 +128,9 @@
   "TierList.dc.html",
   "Augments.dc.html",
   "TierListDesktop.dc.html",
-  "AugmentsDesktop.dc.html"
+  "AugmentsDesktop.dc.html",
+  "OverlayGame.dc.html",
+  "OverlayStates.dc.html"
  ],
  "pages": [
   {

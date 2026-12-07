@@ -1,0 +1,158 @@
+// Overlay page. In the app, Tauri feeds it the data and the current champion.
+// In a plain browser (for checking the layout): ?data=<overlay.json url>&champion=Alistar, and "a" / "s" / "d" keys.
+{
+  const tauri = window.__TAURI__;
+  const params = new URLSearchParams(location.search);
+  const app = document.getElementById('app');
+  const RARITY_ORDER = ['prismatic', 'gold', 'silver'];
+  const RARITY_NAME = { silver: 'Bạc', gold: 'Vàng', prismatic: 'Kim Cương' };
+  const state = { data: null, base: '', champion: params.get('champion'), editing: false, error: null, view: 'full', toast: false };
+  let toastTimer;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const img = (folder, id, size, cls = 'framed') => `<img class="${cls}" src="${esc(state.base)}/img/${folder}/${esc(id)}.png" alt="" width="${size}" height="${size}">`;
+
+  // The player's chosen playstyle per champion, kept between games. Storage may be unavailable.
+  const savedStyle = id => { try { return localStorage.getItem('style:' + id); } catch { return null; } };
+  const saveStyle = (id, key) => { try { localStorage.setItem('style:' + id, key); } catch { /* not kept */ } };
+
+  const styleKeys = () => Object.keys(state.data.styleNames);
+  // The game spells a few ids differently from the site, e.g. "FiddleSticks".
+  const championKey = id => id && Object.keys(state.data?.champions ?? {}).find(k => k.toLowerCase() === id.toLowerCase());
+
+  function styleOf(id, c) {
+    const keys = styleKeys();
+    const saved = savedStyle(id);
+    return keys.includes(saved) ? saved : c.mainStyle ?? keys[0];
+  }
+
+  function augmentRow(tag, cls, list) {
+    const items = list.map(a => `
+      <div class="aug ${esc(state.data.augments[a.id].rarity)}">
+        <div class="hex"><span><img src="${esc(state.base)}/img/augment/${esc(a.id)}.png" alt=""></span></div>
+        <span class="grade ${esc(a.grade.replace('+', 'p'))}">${esc(a.grade)}</span>
+      </div>`).join('');
+    return `<div class="augs"><span class="tag ${cls}">${tag}</span>${items || '<span class="small">Chưa đủ số trận</span>'}</div>`;
+  }
+
+  function render() {
+    document.body.classList.toggle('editing', state.editing);
+    const hint = state.editing ? '<div class="edit-hint">Kéo để đặt · Enter để lưu</div>' : '';
+    // "Hidden" leaves the window open but empty; a short notice says how to bring it back.
+    if (state.view === 'hidden' && !state.editing) {
+      app.innerHTML = state.toast ? '<div class="pill">Đã ẩn · <b>Ctrl+Shift+A</b> để hiện</div>' : '';
+      return;
+    }
+    if (state.error) {
+      app.innerHTML = `<div class="pill error"><span class="dot"></span>${esc(state.error)}</div>${hint}`;
+      return;
+    }
+    const key = championKey(state.champion);
+    const c = key && state.data.champions[key];
+    if (!c) {
+      const text = !state.data ? 'Đang tải số liệu…' : state.champion ? 'Chưa có số liệu cho tướng này' : 'Đang chờ vào trận…';
+      app.innerHTML = `<div class="pill"><span class="dot"></span>${text}</div>${hint}`;
+      return;
+    }
+    const d = state.data;
+    const boots = size => (c.boots ? img('item', c.boots, size) : '');
+    if (state.view === 'compact' && !state.editing) {
+      app.innerHTML = `<div class="panel compact">${img('champion', key, 32)}${c.build.map(id => img('item', id, 32)).join('')}${boots(32)}</div>`;
+      return;
+    }
+    const style = styleOf(key, c);
+    const build = c.build.map(id => img('item', id, 40)).join('<span class="arrow">›</span>');
+    app.innerHTML = `
+      <div class="panel" data-tauri-drag-region>
+        <div class="head">
+          ${img('champion', key, 40)}
+          <div class="grow"><div class="name">${esc(c.name)}</div><div class="small">Bậc ${esc(c.tier)} · bản ${esc(d.patch)}</div></div>
+          <span class="keys"><b>Ctrl+Shift+A</b> gọn/ẩn<br><b>Ctrl+Shift+S</b> đổi lối</span>
+        </div>
+        <div class="label">Trang bị cốt lõi</div>
+        <div class="row">
+          ${build || '<span class="small">Chưa có số liệu trang bị</span>'}
+          <span class="grow"></span>
+          ${boots(32)}
+        </div>
+        <div class="row">
+          <span class="label" style="width:72px">Phép</span>
+          ${c.spells.map(id => img('spell', id, 28)).join('')}
+          <span>${c.spells.map(id => esc(d.spells[id])).join(' + ')}</span>
+        </div>
+        <div class="rule"></div>
+        <div class="row">
+          <span class="label grow">Lối chơi</span>
+          <span class="chip">${esc(d.styleNames[style])} · ${styleKeys().indexOf(style) + 1}/${styleKeys().length}</span>
+        </div>
+        ${augmentRow('Lõi lối này', '', c.styles[style])}
+        <div class="rule"></div>
+        <div class="row"><span class="label grow">Lõi hợp nhất</span><span class="small">bậc so với ${esc(c.name)}</span></div>
+        ${RARITY_ORDER.map(r => augmentRow(RARITY_NAME[r], r, c.rarities[r])).join('')}
+      </div>${hint}`;
+  }
+
+  function cycleStyle() {
+    const key = championKey(state.champion);
+    if (!key) return;
+    const keys = styleKeys();
+    saveStyle(key, keys[(keys.indexOf(styleOf(key, state.data.champions[key])) + 1) % keys.length]);
+    render();
+  }
+
+  function setView(view) {
+    state.view = view;
+    state.toast = view === 'hidden';
+    clearTimeout(toastTimer);
+    if (state.toast) toastTimer = setTimeout(() => { state.toast = false; render(); }, 2000);
+    render();
+  }
+
+  async function setEditing(on) {
+    try {
+      if (tauri) await tauri.core.invoke('set_editing', { editing: on });
+      state.editing = on;
+    } catch {
+      // The window kept its old mode, so the page does too.
+    }
+    render();
+  }
+
+  async function load() {
+    try {
+      if (tauri) {
+        const [url, body] = await tauri.core.invoke('overlay_data');
+        state.data = JSON.parse(body);
+        state.base = new URL(url).origin;
+      } else {
+        const url = new URL(params.get('data') || '/overlay.json', location.href);
+        state.data = await (await fetch(url)).json();
+        state.base = url.origin;
+      }
+      state.error = null;
+    } catch {
+      state.error = 'Không tải được số liệu, thử lại sau 30 giây';
+      setTimeout(load, 30000);
+    }
+    render();
+  }
+
+  addEventListener('keydown', e => {
+    if (state.editing && (e.key === 'Enter' || e.key === 'Escape')) setEditing(false);
+    if (!tauri && e.key === 's') cycleStyle();
+    if (!tauri && e.key === 'd') setEditing(!state.editing);
+    // Same order as View::next in view.rs, for the browser preview only.
+    if (!tauri && e.key === 'a') setView({ full: 'compact', compact: 'hidden', hidden: 'full' }[state.view]);
+  });
+
+  if (tauri) {
+    tauri.event.listen('champion', e => { if (e.payload !== state.champion) { state.champion = e.payload; render(); } });
+    tauri.event.listen('cycle-style', cycleStyle);
+    tauri.event.listen('view', e => setView(e.payload));
+    tauri.event.listen('toggle-edit', () => setEditing(!state.editing));
+  }
+  render();
+  load();
+  // The site refreshes its numbers daily; pick them up without a restart.
+  setInterval(load, 6 * 60 * 60 * 1000);
+}

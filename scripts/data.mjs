@@ -1,6 +1,7 @@
-// Fetches the sources, writes data/site.json and downloads the images into public/img/.
+// Fetches the sources, writes data/site.json and public/overlay.json, and downloads the images into public/img/.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { buildSite } from '../lib/build.mjs';
+import { buildOverlay } from '../lib/overlay.mjs';
 
 const STATS = 'https://raw.githubusercontent.com/czgreat/aramhex-data/main/';
 const DD = 'https://ddragon.leagueoflegends.com';
@@ -65,6 +66,7 @@ await Promise.all(Array.from({ length: 12 }, async () => {
 const { warnings, ...data } = site;
 mkdirSync('data', { recursive: true });
 writeFileSync('data/site.json', JSON.stringify(data));
+writeFileSync('public/overlay.json', JSON.stringify(buildOverlay(data)));
 
 const noDesc = Object.values(data.augments).filter(a => !a.desc);
 console.log(`patch ${data.patch} (Data Dragon ${version}): ${data.champions.length} champions, ${Object.keys(data.augments).length} augments`);

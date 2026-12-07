@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Overlay trong trận</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<style>
+body{margin:0}
+.ov img{display:block}
+.hexo{width:34px;height:34px;padding:2px;box-sizing:border-box;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hexi{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#151d2e;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hexi img{width:24px;height:24px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0b0f16; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #f0f4fa;">
+  <img src="img/splash.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.62);">
+  <div style="position: absolute; left: 16px; bottom: 14px; padding: 4px 10px; border-radius: 4px; background: rgba(0,0,0,0.6); font-size: 12px; color: #a3b1c9;">Nền giả lập màn hình game, chế độ Borderless</div>
+
+  <div class="ov" style="position: absolute; top: 64px; right: 20px; width: 304px; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: rgba(9,13,20,0.86); border: 1px solid rgba(200,164,92,0.55); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.45);">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="img/c-Alistar.png" alt="" width="40" height="40" style="border: 2px solid #c8a45c; border-radius: 6px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="font: 700 22px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.02em;">Alistar</div>
+        <div style="font-size: 12px; color: #a3b1c9;">Bậc A · bản 16.23</div>
+      </div>
+      <span style="font-size: 11px; color: #a3b1c9; text-align: right; line-height: 1.3;">Ẩn/hiện<br><b style="color: #f0f4fa;">Ctrl+Shift+A</b></span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <div style="font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #a3b1c9;">Trang bị cốt lõi</div>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <img src="img/i-3084.png" alt="Trái Tim Khổng Thần" width="40" height="40" style="border: 2px solid #c8a45c; border-radius: 6px;">
+        <span style="color: #a3b1c9;">›</span>
+        <img src="img/i-2502.png" alt="Áo Choàng Diệt Vong" width="40" height="40" style="border: 2px solid #c8a45c; border-radius: 6px;">
+        <span style="color: #a3b1c9;">›</span>
+        <img src="img/i-3083.png" alt="Giáp Máu Warmog" width="40" height="40" style="border: 2px solid #c8a45c; border-radius: 6px;">
+        <span style="flex: 1;"></span>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+          <img src="img/i-3009.png" alt="Giày Bạc" width="32" height="32" style="border: 2px solid #c8a45c; border-radius: 6px;">
+          <span style="font-size: 11px; color: #a3b1c9;">Giày</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #a3b1c9; width: 72px;">Phép</div>
+      <img src="img/s-SummonerFlash.png" alt="" width="28" height="28" style="border: 1px solid #c8a45c; border-radius: 4px;">
+      <img src="img/s-SummonerSnowball.png" alt="" width="28" height="28" style="border: 1px solid #c8a45c; border-radius: 4px;">
+      <span style="font-size: 12px;">Tốc Biến + Đánh Dấu</span>
+    </div>
+
+    <div style="height: 1px; background: rgba(255,255,255,0.12);"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #a3b1c9;">Lối chơi</span>
+        <span style="display: flex; align-items: center; gap: 6px;">
+          <span style="padding: 2px 10px; border: 1px solid #3fd8c2; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3fd8c2;">Chống chịu · 1/7</span>
+          <span style="font-size: 11px; color: #a3b1c9;">đổi: <b style="color: #f0f4fa;">Ctrl+Shift+S</b></span>
+        </span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 64px; font-size: 11px; color: #a3b1c9; line-height: 1.3;">Lõi hợp lối này</span>
+        <sc-for list="{{ style }}" as="a" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px;">
+            <div class="hexo" style="background: {{ a.color }};"><div class="hexi"><img src="{{ a.img }}" alt=""></div></div>
+            <span style="font: 700 12px/1 'Barlow Condensed', sans-serif; color: {{ a.gradeColor }};">{{ a.grade }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: rgba(255,255,255,0.12);"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <span style="font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #a3b1c9;">Lõi hợp nhất</span>
+        <span style="font-size: 11px; color: #a3b1c9;">bậc so với Alistar</span>
+      </div>
+      <sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 64px; font: 700 13px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: {{ row.color }};">{{ row.label }}</span>
+          <sc-for list="{{ row.items }}" as="a" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px;">
+              <div class="hexo" style="background: {{ row.color }};"><div class="hexi"><img src="{{ a.img }}" alt=""></div></div>
+              <span style="font: 700 12px/1 'Barlow Condensed', sans-serif; color: {{ a.gradeColor }};">{{ a.grade }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="font-size: 11px; color: #a3b1c9; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px;">Build soạn sẵn theo tướng, không đổi theo diễn biến trận. Lối mặc định là lối của tướng; lối bạn chọn được nhớ cho lần sau.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tone = g => (g === 'A' ? '#f2df6e' : '#7ee787');
+    const row = (label, color, list) => ({ label, color, items: list.map(([id, grade]) => ({ img: 'img/a-' + id + '.png', grade, gradeColor: tone(grade) })) });
+    return {
+      // Alistar's own playstyle (picked far more than usual by its players), best three in it.
+      style: [['1375', 'S+'], ['1353', 'S'], ['1152', 'A']].map(([id, grade]) => ({ img: 'img/a-' + id + '.png', grade, gradeColor: tone(grade), color: '#eebf4f' })),
+      rows: [
+        row('Kim Cương', '#f59ade', [['1361', 'S+'], ['1015', 'S'], ['1388', 'S']]),
+        row('Vàng', '#eebf4f', [['1375', 'S+'], ['2102', 'S+'], ['1353', 'S']]),
+        row('Bạc', '#c3ccd6', [['3262', 'S'], ['1319', 'S'], ['2127', 'A']]),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
