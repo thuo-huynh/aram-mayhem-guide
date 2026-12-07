@@ -68,7 +68,7 @@
     const style = styleOf(key, c);
     const build = c.build.map(id => img('item', id, 40)).join('<span class="arrow">›</span>');
     app.innerHTML = `
-      <div class="panel" data-tauri-drag-region>
+      <div class="panel">
         <div class="head">
           ${img('champion', key, 40)}
           <div class="grow"><div class="name">${esc(c.name)}</div><div class="small">Bậc ${esc(c.tier)} · bản ${esc(d.patch)}</div></div>
@@ -148,6 +148,11 @@
     if (!tauri && e.key === 'd') setEditing(!state.editing);
     // Same order as View::next in view.rs, for the browser preview only.
     if (!tauri && e.key === 'a') setView({ full: 'compact', compact: 'hidden', hidden: 'full' }[state.view]);
+  });
+
+  // In edit mode, pressing anywhere on the overlay moves the window (drag regions only catch the element itself, not its children).
+  addEventListener('mousedown', e => {
+    if (tauri && state.editing && e.button === 0) tauri.window.getCurrentWindow().startDragging();
   });
 
   if (tauri) {
