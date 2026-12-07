@@ -43,7 +43,7 @@ Những gì soạn sẵn cho một tướng: ba món trang bị chính, giày, p
 _Avoid_: lối lên đồ, đồ (khi nói cả gói)
 
 **Phân khúc**:
-Nhóm người chơi theo trình độ mà nguồn số liệu tách riêng: giải trí, trung bình, top 5%.
+Nhóm người chơi theo điểm trình độ ước tính mà nguồn số liệu tách riêng: giải trí, trung bình, top 5%. Không phải hạng chính thức của Riot.
 _Avoid_: rank, hạng, elo (dễ lẫn với Xếp hạng)
 
 ## Sản phẩm
