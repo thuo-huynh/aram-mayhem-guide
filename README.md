@@ -1,23 +1,62 @@
 # ARAM Hỗn Loạn
 
-Web tĩnh (Next.js) tra lõi mạnh nhất theo tướng.
+Hướng dẫn chọn lõi và lên đồ cho chế độ ARAM Hỗn Loạn, gồm hai phần:
 
-## Chạy trên máy (Node 22 trở lên)
+- **Web** (Next.js, web tĩnh): https://aram-mayhem-guide.vercel.app
+- **Overlay cho Windows** (Tauri): hiện build của tướng đang chơi đè lên game, khỏi alt-tab. Mã nguồn trong [`desktop/`](desktop/README.md).
+
+## Tính năng
+
+**Web**
+- Trang từng tướng: bậc tướng, bộ đồ chính, giày, phép bổ trợ, lõi theo độ hiếm và theo lối chơi.
+- Trang lõi: danh sách lõi kèm điểm (S+ đến D) và những tướng hợp nhất với từng lõi.
+- Lối chơi mặc định cho mỗi tướng (lối chơi được chọn nhiều nhất), đổi được.
+- Có ghi chú giải thích các con số % trên mỗi màn hình; giữ màn hình sáng khi đang xem; nhớ các tướng xem gần đây.
+
+**Overlay**
+- Tự nhận ra tướng: lúc chọn tướng (qua client LoL) và trong trận (qua Live Client Data API của game). Không cần đăng nhập, không cần nhập đường dẫn cài game.
+- Phím tắt:
+  - `Ctrl+Shift+A`: đổi kiểu hiển thị (đầy đủ → gọn → ẩn).
+  - `Ctrl+Shift+S`: đổi lối chơi.
+  - `Ctrl+Shift+D`: bật chế độ chỉnh. Ở chế độ này kéo được overlay đi chỗ khác, và rê chuột lên lõi để xem mô tả.
+- Game phải để chế độ **Borderless** (không viền); overlay không hiện được trên chế độ Fullscreen.
+
+## Tải overlay
+
+Vào mục [Releases](../../releases) và tải file `aram-overlay.exe` của bản mới nhất. File chạy được ngay, không cần cài đặt.
+
+Windows SmartScreen có thể cảnh báo vì file chưa được ký số. Bấm **More info → Run anyway** để chạy.
+
+App hiện chỉ dùng để thử cá nhân, cho đến khi được Riot duyệt.
+
+## Chính sách Riot
+
+Dự án tuân theo chính sách dành cho ứng dụng bên thứ ba của Riot:
+
+- **Không hiện tỉ lệ thắng của lõi** ở bất cứ đâu, kể cả trong dữ liệu gửi xuống trình duyệt. Thay vào đó, mỗi lõi được chấm điểm S+ đến D so với mức trung bình của chính tướng đó, kèm số trận.
+- Không đọc các lõi đang được mời chọn trong trận, và không bảo người chơi phải chọn gì.
+- Overlay chỉ hiện dữ liệu tĩnh, là những gì người chơi đã xem được trước trận.
+
+## Chạy web trên máy (Node 22 trở lên)
 
 ```
 npm install
-npm run data   # lấy số liệu và tải hình (khoảng 40 MB)
+npm run data   # lấy số liệu, tải hình (khoảng 40 MB), tạo public/overlay.json
 npm run dev    # http://localhost:3000
 npm test
 ```
 
+Cách chạy và build overlay: xem [`desktop/README.md`](desktop/README.md).
+
 ## Cập nhật khi game ra bản mới
 
 1. Chờ [aramhex-data](https://github.com/czgreat/aramhex-data) có bản mới (`latest.json`).
-2. Xóa `public/img/` để tải lại hình (hình đã có sẽ không tải lại).
-3. Chạy `npm run data`. Xem dòng cảnh báo, số lõi thiếu mô tả và `images: x/y`.
+2. Xóa `public/img/` để tải lại hình (hình đã có sẽ không được tải lại).
+3. Chạy `npm run data`. Xem các dòng cảnh báo, số lõi thiếu mô tả và dòng `images: x/y`. Bước này dừng lại báo lỗi nếu thiếu quá 10% dữ liệu hoặc có hình tải hỏng.
 4. Chạy `npm run dev`, mở vài trang tướng để kiểm tra.
-5. Deploy lại. Số bản ở chân trang tự đổi theo dữ liệu.
+5. Deploy lại. Số phiên bản ở chân trang tự đổi theo dữ liệu.
+
+Overlay tự tải `overlay.json` mới từ web mỗi 6 giờ, nên **không cần build lại app** khi dữ liệu đổi.
 
 ## Deploy lên Vercel
 
@@ -27,26 +66,25 @@ npm test
 npx vercel --prod
 ```
 
-## Nguồn và giấy phép
+## Tự cập nhật mỗi ngày
 
-- Số liệu: aramhex-data, CC BY-NC 4.0. **Không được dùng cho mục đích thương mại** (không quảng cáo, không donate).
-- Tên và hình: Data Dragon và CommunityDragon. Hình ảnh © Riot Games; dự án không liên kết với Riot Games.
+GitHub Actions (`.github/workflows/refresh.yml`) gọi một Deploy Hook của Vercel lúc 05:00 giờ Việt Nam để build lại với số liệu mới. Cách thiết lập (chỉ làm một lần):
 
-## Giới hạn
-
-- Số liệu từ máy chủ Trung Quốc.
-- Dữ liệu game không có giá trị số trong mô tả lõi, nên các chỗ đó hiện là `X`. Một số lõi không có mô tả.
+1. Trên Vercel: project `aram-mayhem-guide` → Settings → Git → Deploy Hooks. Tạo hook cho nhánh `main`, rồi sao chép địa chỉ.
+2. Trên GitHub: repo → Settings → Secrets and variables → Actions → New repository secret. Đặt tên `VERCEL_DEPLOY_HOOK`, giá trị là địa chỉ vừa chép. Không dán địa chỉ này vào code hay chat: ai có nó đều kích hoạt build được.
+3. Thử ngay: tab Actions → Refresh data → Run workflow, rồi xem bản deploy mới trên Vercel.
 
 ## Lối chơi
 
-Nhãn lối chơi được đoán từ tên và mô tả lõi trong `lib/styles.mjs`. Lõi bị gắn sai hoặc thiếu thì thêm vào `OVERRIDES` trong file đó, rồi chạy lại `npm run data`.
+Nhãn lối chơi được đoán từ tên và mô tả của lõi, trong file `lib/styles.mjs`. Nếu một lõi bị gắn sai hoặc thiếu nhãn, thêm nó vào `OVERRIDES` trong file đó, rồi chạy lại `npm run data`.
 
-## Tự cập nhật mỗi ngày
+## Nguồn và giấy phép
 
-GitHub Actions (`.github/workflows/refresh.yml`) gọi một Deploy Hook của Vercel lúc 05:00 giờ Việt Nam để build lại với số liệu mới. Thiết lập một lần:
+- Số liệu: aramhex-data, giấy phép CC BY-NC 4.0. **Không được dùng cho mục đích thương mại** (không quảng cáo, không nhận donate).
+- Tên và hình: Data Dragon và CommunityDragon. Hình ảnh © Riot Games. Dự án không liên kết với Riot Games.
 
-1. Trên Vercel: project `aram-mayhem-guide` → Settings → Git → Deploy Hooks → tạo hook cho nhánh `main`, rồi sao chép địa chỉ.
-2. Trên GitHub: repo → Settings → Secrets and variables → Actions → New repository secret, tên `VERCEL_DEPLOY_HOOK`, giá trị là địa chỉ vừa chép. Không dán địa chỉ này vào code hay chat: ai có nó đều kích hoạt build được.
-3. Thử ngay: tab Actions → Refresh data → Run workflow, rồi xem bản deploy mới trên Vercel.
+## Giới hạn
 
-GitHub tự tắt lịch nếu repo công khai không có hoạt động trong 60 ngày; repo riêng tư không bị.
+- Số liệu lấy từ máy chủ Trung Quốc.
+- Dữ liệu game không có giá trị số trong mô tả lõi, nên những chỗ đó hiện bằng chữ, ví dụ "một phần", "vài giây", "một lượng". Một số lõi không có mô tả.
+- Overlay chưa được thử trong một trận thật.
