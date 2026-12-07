@@ -40,10 +40,11 @@ fn set_editing(app: tauri::AppHandle, window: tauri::WebviewWindow, editing: boo
 
 fn main() {
     let ctrl_shift = Some(Modifiers::CONTROL | Modifiers::SHIFT);
-    let (cycle_view, style, edit) = (
+    let (cycle_view, style, edit, opacity) = (
         Shortcut::new(ctrl_shift, Code::KeyA),
         Shortcut::new(ctrl_shift, Code::KeyS),
         Shortcut::new(ctrl_shift, Code::KeyD),
+        Shortcut::new(ctrl_shift, Code::KeyF),
     );
 
     // The window stays open while "hidden": the page draws nothing, and clicks pass through anyway.
@@ -53,7 +54,7 @@ fn main() {
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
-                .with_shortcuts([cycle_view, style, edit])
+                .with_shortcuts([cycle_view, style, edit, opacity])
                 .expect("shortcuts")
                 .with_handler(move |app, shortcut, event| {
                     if event.state() != ShortcutState::Pressed {
@@ -66,6 +67,8 @@ fn main() {
                         let _ = window.emit("view", *current);
                     } else if *shortcut == style {
                         let _ = window.emit("cycle-style", ());
+                    } else if *shortcut == opacity {
+                        let _ = window.emit("cycle-opacity", ());
                     } else if *shortcut == edit {
                         // Moving a hidden overlay makes no sense: bring the full one back first.
                         if *current == view::View::Hidden {

@@ -69,7 +69,7 @@ export default function Demo({ c }) {
           ))}
           <button type="button" onClick={() => { setView('full'); setStyle((style + 1) % keys.length); }}>Đổi lối chơi</button>
         </div>
-        <small>Giữ <kbd>Ctrl</kbd> <kbd>Shift</kbd> rồi bấm <kbd>A</kbd> đổi kiểu · <kbd>S</kbd> đổi lối chơi · <kbd>D</kbd> kéo vị trí</small>
+        <small>Giữ <kbd>Ctrl</kbd> <kbd>Shift</kbd> rồi bấm <kbd>A</kbd> đổi kiểu · <kbd>S</kbd> đổi lối chơi · <kbd>D</kbd> kéo vị trí · <kbd>F</kbd> độ trong</small>
       </div>
     </>
   );

@@ -33,6 +33,7 @@ Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm r
   - `Ctrl+Shift+A`: đổi kiểu hiển thị (đầy đủ → gọn → ẩn).
   - `Ctrl+Shift+S`: đổi lối chơi.
   - `Ctrl+Shift+D`: bật chế độ chỉnh. Ở chế độ này kéo được overlay đi chỗ khác, và rê chuột lên lõi để xem mô tả.
+  - `Ctrl+Shift+F`: đổi độ đậm của nền khung (75% → 55% → 95%), app nhớ mức đã chọn.
 - Game phải để chế độ **Borderless** (không viền); overlay không hiện được trên chế độ Fullscreen.
 
 ## Tải overlay

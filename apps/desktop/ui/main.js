@@ -6,8 +6,14 @@
   const app = document.getElementById('app');
   const RARITY_ORDER = ['prismatic', 'gold', 'silver'];
   const RARITY_NAME = { silver: 'Bạc', gold: 'Vàng', prismatic: 'Kim Cương' };
-  const state = { data: null, base: '', champion: params.get('champion'), editing: false, error: null, view: 'full', toast: false };
-  let toastTimer;
+  const state = { data: null, base: '', champion: params.get('champion'), editing: false, error: null, view: 'full', toast: false, notice: '' };
+  let toastTimer, noticeTimer;
+
+  // How solid the panel background is. Lighter lets more of the game show through; the player picks with Ctrl+Shift+F.
+  const OPACITY = [0.75, 0.55, 0.95];
+  const savedOpacity = () => { try { return Number(localStorage.getItem('opacity')); } catch { return NaN; } };
+  let opacity = OPACITY.includes(savedOpacity()) ? savedOpacity() : OPACITY[0];
+  document.documentElement.style.setProperty('--alpha', opacity);
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const img = (folder, id, size, cls = 'framed') => `<img class="${cls}" src="${esc(state.base)}/img/${folder}/${esc(id)}.png" alt="" width="${size}" height="${size}">`;
@@ -42,7 +48,8 @@
 
   function render() {
     document.body.classList.toggle('editing', state.editing);
-    const hint = state.editing ? '<div class="edit-hint">Kéo để đặt · rê lên lõi để xem mô tả · Enter để xong</div>' : '';
+    const hint = (state.editing ? '<div class="edit-hint">Kéo để đặt · rê lên lõi để xem mô tả · Enter để xong</div>' : '')
+      + (state.notice ? `<div class="pill">${esc(state.notice)}</div>` : '');
     // "Hidden" leaves the window open but empty; a short notice says how to bring it back.
     if (state.view === 'hidden' && !state.editing) {
       app.innerHTML = state.toast ? '<div class="pill">Đã ẩn · <b>Ctrl+Shift+A</b> để hiện</div>' : '';
@@ -62,7 +69,7 @@
     const d = state.data;
     const boots = size => (c.boots ? img('item', c.boots, size) : '');
     if (state.view === 'compact' && !state.editing) {
-      app.innerHTML = `<div class="panel compact">${img('champion', key, 32)}${c.build.map(id => img('item', id, 32)).join('')}${boots(32)}</div>`;
+      app.innerHTML = `<div class="panel compact">${img('champion', key, 32)}${c.build.map(id => img('item', id, 32)).join('')}${boots(32)}</div>${hint}`;
       return;
     }
     const style = styleOf(key, c);
@@ -102,6 +109,16 @@
     if (!key) return;
     const keys = styleKeys();
     saveStyle(key, keys[(keys.indexOf(styleOf(key, state.data.champions[key])) + 1) % keys.length]);
+    render();
+  }
+
+  function cycleOpacity() {
+    opacity = OPACITY[(OPACITY.indexOf(opacity) + 1) % OPACITY.length];
+    document.documentElement.style.setProperty('--alpha', opacity);
+    try { localStorage.setItem('opacity', opacity); } catch { /* not kept */ }
+    state.notice = `Nền khung: ${Math.round(opacity * 100)}%`;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { state.notice = ''; render(); }, 1500);
     render();
   }
 
@@ -145,6 +162,7 @@
   addEventListener('keydown', e => {
     if (state.editing && (e.key === 'Enter' || e.key === 'Escape')) setEditing(false);
     if (!tauri && e.key === 's') cycleStyle();
+    if (!tauri && e.key === 'f') cycleOpacity();
     if (!tauri && e.key === 'd') setEditing(!state.editing);
     // Same order as View::next in view.rs, for the browser preview only.
     if (!tauri && e.key === 'a') setView({ full: 'compact', compact: 'hidden', hidden: 'full' }[state.view]);
@@ -158,6 +176,7 @@
   if (tauri) {
     tauri.event.listen('champion', e => { if (e.payload !== state.champion) { state.champion = e.payload; render(); } });
     tauri.event.listen('cycle-style', cycleStyle);
+    tauri.event.listen('cycle-opacity', cycleOpacity);
     tauri.event.listen('view', e => setView(e.payload));
     tauri.event.listen('toggle-edit', () => setEditing(!state.editing));
   }

@@ -85,7 +85,7 @@ Bước `npm run data` dừng lại báo lỗi khi:
 
 - `src-tauri/src/main.rs`:
   - Cửa sổ trong suốt, luôn nằm trên cùng, chuột bấm xuyên qua (trừ khi đang ở chế độ chỉnh).
-  - Phím tắt toàn cục: `Ctrl+Shift+A` (đổi kiểu hiển thị), `Ctrl+Shift+S` (đổi lối chơi), `Ctrl+Shift+D` (chế độ chỉnh).
+  - Phím tắt toàn cục: `Ctrl+Shift+A` (đổi kiểu hiển thị), `Ctrl+Shift+S` (đổi lối chơi), `Ctrl+Shift+D` (chế độ chỉnh), `Ctrl+Shift+F` (độ đậm nền khung, lưu trong `localStorage`).
   - Lệnh `overlay_data` tải `overlay.json` từ phía Rust.
 - `src-tauri/src/live.rs`: mỗi 3 giây xác định tướng đang chơi.
   - Ưu tiên Live Client Data API `https://127.0.0.1:2999/liveclientdata` (khi đang trong trận).
