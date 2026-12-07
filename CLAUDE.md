@@ -1,3 +1,7 @@
+## Project handoff
+
+Read `docs/HANDOFF.md` first: decisions, Riot policy limits (no augment win rates), setup, status and open work.
+
 ## Agent skills
 
 ### Issue tracker

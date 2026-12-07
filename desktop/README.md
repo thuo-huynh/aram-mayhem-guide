@@ -6,7 +6,7 @@ Chỉ dùng thử trên máy của bạn. Chưa phát cho người khác cho đ�
 
 ## Không làm
 
-Không đọc 3 thẻ đang được đưa ra, không gợi ý "nên lấy", không hiện tỉ lệ thắng của lõi, không đổi theo diễn biến trận, không đọc bộ nhớ game. Tướng lấy từ Live Client Data API chính thức của Riot (`https://127.0.0.1:2999`).
+Không đọc 3 thẻ đang được đưa ra, không gợi ý "nên lấy", không hiện tỉ lệ thắng của lõi, không đổi theo diễn biến trận, không đọc bộ nhớ game. Tướng lấy từ API chính thức của Riot: lúc chọn tướng qua client LoL (LCU), trong trận qua Live Client Data API (`https://127.0.0.1:2999`).
 
 ## Dùng
 
