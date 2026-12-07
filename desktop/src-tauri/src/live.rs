@@ -35,28 +35,70 @@ async fn current(client: &reqwest::Client) -> Option<String> {
 }
 
 /// Tells the page the current champion every few seconds; null outside a game.
+/// In a game the game's own API answers; before it, champion select in the client does,
+/// as a numeric key ("12"), which the page also accepts.
 /// ARAM_FAKE_CHAMPION=Alistar pretends to be in a game, for testing without one.
 pub async fn watch(app: AppHandle) {
-    // The game serves this on 127.0.0.1 only, with Riot's own certificate rather than a public one.
+    // Both APIs serve 127.0.0.1 only, with Riot's own certificate rather than a public one.
     let client = reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
         .timeout(Duration::from_secs(2))
         .build()
         .expect("http client");
     let fake = std::env::var("ARAM_FAKE_CHAMPION").ok();
+    let mut hold = Hold::default();
     loop {
-        let champion = match &fake {
+        let seen = match &fake {
             Some(id) => Some(id.clone()),
-            None => current(&client).await,
+            None => match current(&client).await {
+                Some(id) => Some(id),
+                None => crate::lcu::current(&client).await.map(|key| key.to_string()),
+            },
         };
-        let _ = app.emit("champion", champion);
+        let _ = app.emit("champion", hold.update(seen));
         tokio::time::sleep(Duration::from_secs(3)).await;
+    }
+}
+
+/// Neither API answers while the game is loading, between champion select and the match.
+/// Keep showing the last champion for this many silent polls (about a minute) instead of blanking.
+const GRACE_POLLS: u32 = 20;
+
+#[derive(Default)]
+pub struct Hold {
+    last: Option<String>,
+    misses: u32,
+}
+
+impl Hold {
+    pub fn update(&mut self, seen: Option<String>) -> Option<String> {
+        if seen.is_some() {
+            self.last = seen;
+            self.misses = 0;
+        } else if self.misses < GRACE_POLLS {
+            self.misses += 1;
+        } else {
+            self.last = None;
+        }
+        self.last.clone()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keeps_the_champion_through_the_loading_screen() {
+        let mut hold = Hold::default();
+        assert_eq!(hold.update(Some("12".into())).as_deref(), Some("12"));
+        for _ in 0..GRACE_POLLS {
+            assert_eq!(hold.update(None).as_deref(), Some("12"));
+        }
+        assert_eq!(hold.update(None), None);
+        assert_eq!(hold.update(Some("Alistar".into())).as_deref(), Some("Alistar"));
+        assert_eq!(hold.update(None).as_deref(), Some("Alistar"));
+    }
 
     fn player(raw: &str, riot_id: &str) -> Player {
         Player { raw_champion_name: raw.into(), riot_id: riot_id.into(), summoner_name: String::new() }

@@ -17,8 +17,8 @@
   const saveStyle = (id, key) => { try { localStorage.setItem('style:' + id, key); } catch { /* not kept */ } };
 
   const styleKeys = () => Object.keys(state.data.styleNames);
-  // The game spells a few ids differently from the site, e.g. "FiddleSticks".
-  const championKey = id => id && Object.keys(state.data?.champions ?? {}).find(k => k.toLowerCase() === id.toLowerCase());
+  // The game spells a few ids differently from the site ("FiddleSticks"); champion select sends the numeric key ("12").
+  const championKey = id => id && Object.entries(state.data?.champions ?? {}).find(([k, c]) => k.toLowerCase() === id.toLowerCase() || c.key === id)?.[0];
 
   function styleOf(id, c) {
     const keys = styleKeys();
