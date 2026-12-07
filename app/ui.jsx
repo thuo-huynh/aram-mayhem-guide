@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import site from '../data/site.json';
+import { gradeOf } from '../lib/build.mjs';
 import Switcher from './switcher';
 import Tip from './tip';
 
@@ -22,6 +23,10 @@ export function Nav({ active }) {
       <Switcher champions={championIndex} />
     </nav>
   );
+}
+
+export function Games({ games }) {
+  return <span className="stat"><small>{count(games)} trận</small></span>;
 }
 
 export function Stat({ winRate, games }) {
@@ -63,7 +68,8 @@ export function AugmentName({ id }) {
   return <Link className="augment-link" href={`/loi/${id}`} prefetch={false}>{site.augments[id].name}</Link>;
 }
 
-export function AugmentList({ list, showRarity }) {
+// base: the win rate the grades are measured against.
+export function AugmentList({ list, showRarity, base }) {
   if (!list.length) return <p className="muted">Chưa đủ số trận để xếp hạng.</p>;
   return (
     <ol className="augments">
@@ -78,7 +84,8 @@ export function AugmentList({ list, showRarity }) {
               {showRarity && <span className="flag">{RARITY[rarity]}</span>}
               {desc && <small>{desc}</small>}
             </span>
-            <Stat {...a} />
+            <Grade value={gradeOf(a.winRate, base)} />
+            <Games games={a.games} />
           </li>
         );
       })}

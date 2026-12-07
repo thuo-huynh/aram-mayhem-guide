@@ -4,19 +4,19 @@ import Link from 'next/link';
 import { matchRank, plain } from '../lib/text.mjs';
 import Tip from './tip';
 
-const SORTS = { winRate: 'Tỉ lệ thắng', champions: 'Số tướng', games: 'Số trận' };
+const SORTS = { rank: 'Mạnh nhất', champions: 'Số tướng', games: 'Số trận' };
 // Below this the overall rate is too noisy to rank.
 const MIN_GAMES = 10000;
 
 export default function AugmentBrowser({ rows, rarities }) {
   const [rarity, setRarity] = useState('all');
-  const [sort, setSort] = useState('winRate');
+  const [sort, setSort] = useState('rank');
   const [q, setQ] = useState('');
   const needle = plain(q);
   const few = a => a.games < MIN_GAMES;
   const shown = rows
     .filter(a => (rarity === 'all' || a.rarity === rarity) && (matchRank(a.name, q) >= 0 || plain(a.desc).includes(needle)))
-    .sort((a, b) => few(a) - few(b) || (b[sort] ?? 0) - (a[sort] ?? 0));
+    .sort((a, b) => few(a) - few(b) || (sort === 'rank' ? a.rank - b.rank : b[sort] - a[sort]));
   return (
     <>
       <div className="filters">
@@ -45,7 +45,7 @@ export default function AugmentBrowser({ rows, rarities }) {
               <span className="flag">{rarities[a.rarity]}</span>
               <small>{a.champions} tướng · {a.games.toLocaleString('vi-VN')} trận{few(a) && ' · mẫu ít'}</small>
             </span>
-            <span className="stat"><b>{a.winRate === undefined ? '—' : (a.winRate * 100).toFixed(1) + '%'}</b></span>
+            <span className={`grade ${a.grade.replace('+', 'p')}`}>{a.grade}</span>
           </li>
         ))}
       </ul>

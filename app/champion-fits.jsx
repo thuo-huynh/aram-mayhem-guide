@@ -1,19 +1,18 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { gradeOf } from '../lib/build.mjs';
 import { matchRank } from '../lib/text.mjs';
 
-const SORTS = { gain: 'Mức tăng', winRate: 'Tỉ lệ thắng', games: 'Số trận' };
+const SORTS = { fit: 'Hợp nhất', games: 'Số trận' };
 
-// rows: [{id, slug, name, winRate, games, base}]
+// rows: [{id, slug, name, grade, games, fit}], fit = position when ordered by how much the augment helps.
+// No win rates here: Riot does not allow showing augment win rates.
 export default function ChampionFits({ rows }) {
-  const [sort, setSort] = useState('gain');
+  const [sort, setSort] = useState('fit');
   const [q, setQ] = useState('');
   const shown = rows
-    .map(r => ({ ...r, gain: r.winRate - r.base }))
     .filter(r => matchRank(r.name, q) >= 0)
-    .sort((a, b) => b[sort] - a[sort]);
+    .sort((a, b) => sort === 'fit' ? a.fit - b.fit : b.games - a.games);
   return (
     <>
       <div className="filters">
@@ -25,29 +24,21 @@ export default function ChampionFits({ rows }) {
       <p className="muted" role="status">{shown.length ? '' : 'Không có tướng nào đủ số liệu.'}</p>
       <table className="all">
         <thead>
-          <tr><th scope="col">Tướng</th><th scope="col">Bậc</th><th scope="col" className="num">Thắng</th></tr>
+          <tr><th scope="col">Tướng</th><th scope="col">Bậc</th><th scope="col" className="num">Số trận</th></tr>
         </thead>
         <tbody>
-          {shown.map(r => {
-            const grade = gradeOf(r.winRate, r.base);
-            return (
-              <tr key={r.id}>
-                <td>
-                  <Link className="name" href={`/tuong/${r.slug}`} prefetch={false}>
-                    <img className="framed" src={`/img/champion/${r.id}.png`} alt="" width="40" height="40" loading="lazy" />
-                    <span>
-                      <strong>{r.name}</strong>
-                      <small>{r.gain >= 0 ? '+' : '−'}{Math.abs(r.gain * 100).toFixed(1)} điểm</small>
-                    </span>
-                  </Link>
-                </td>
-                <td><span className={`grade ${grade.replace('+', 'p')}`}>{grade}</span></td>
-                <td className="num">
-                  <span className="stat"><b>{(r.winRate * 100).toFixed(1)}%</b><small>{r.games.toLocaleString('vi-VN')} trận</small></span>
-                </td>
-              </tr>
-            );
-          })}
+          {shown.map(r => (
+            <tr key={r.id}>
+              <td>
+                <Link className="name" href={`/tuong/${r.slug}`} prefetch={false}>
+                  <img className="framed" src={`/img/champion/${r.id}.png`} alt="" width="40" height="40" loading="lazy" />
+                  <strong>{r.name}</strong>
+                </Link>
+              </td>
+              <td><span className={`grade ${r.grade.replace('+', 'p')}`}>{r.grade}</span></td>
+              <td className="num"><small>{r.games.toLocaleString('vi-VN')}</small></td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </>

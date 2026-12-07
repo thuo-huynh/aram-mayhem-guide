@@ -2,11 +2,10 @@ import Link from 'next/link';
 import { gradeOf } from '../../../lib/build.mjs';
 import { STYLES } from '../../../lib/styles.mjs';
 import AugmentTable from '../../augment-table';
-import Picker from '../../picker';
 import { Remember } from '../../recent';
 import WakeLock from '../../wake-lock';
 import Tip from '../../tip';
-import { AugmentList, AugmentName, Grade, Hex, Nav, RARITY, Stat, count, pct, site } from '../../ui';
+import { AugmentList, AugmentName, Games, Grade, Hex, Nav, RARITY, Stat, count, pct, site } from '../../ui';
 
 const find = slug => site.champions.find(c => c.slug === slug);
 
@@ -67,17 +66,9 @@ export default async function Champion({ params }) {
         </div>
       </header>
 
-      <p className="muted">Mọi số % trên trang là <strong>tỉ lệ thắng</strong>, không phải tỉ lệ được chọn. Chữ bậc S+ đến D so với tỉ lệ thắng trung bình {pct(c.winRate)} của {c.name}: cao hơn là bậc trên.</p>
+      <p className="muted">Số % là <strong>tỉ lệ thắng</strong> (không phải tỉ lệ được chọn) của tướng, phép, giày và trang bị. Riot không cho hiển thị tỉ lệ thắng của lõi, nên lõi chỉ có chữ bậc. Chữ bậc S+ đến D so với tỉ lệ thắng trung bình {pct(c.winRate)} của {c.name}: cao hơn là bậc trên.</p>
       <Remember slug={c.slug} />
       <WakeLock />
-
-      <Picker
-        key={`picker-${c.slug}`}
-        champion={c.name}
-        base={c.winRate}
-        own={Object.fromEntries(c.all.map(({ id, winRate, games }) => [id, { winRate, games }]))}
-        augments={Object.entries(site.augments).map(([id, { name, rarity }]) => ({ id, name, rarity, overall: site.augmentStats[id].winRate }))}
-      />
 
       <section className="skills" aria-label="Kỹ năng">
         {c.skills.map(s => (
@@ -90,7 +81,7 @@ export default async function Champion({ params }) {
 
       <section className="picks">
         <h2>Lõi nên lấy</h2>
-        {best.length > 0 && <p className="muted">Tốt nhất: {best.join(', ')}. % là tỉ lệ thắng của {c.name} khi kết thúc trận có lõi đó.</p>}
+        {best.length > 0 && <p className="muted">Tốt nhất: {best.join(', ')}. Riot không cho hiển thị tỉ lệ thắng của lõi, nên lõi chỉ có chữ bậc, so với tỉ lệ thắng trung bình của {c.name}.</p>}
         {Object.entries(RARITY).map(([r, label]) => (
           <div key={r} className={r}>
             <h3 className="flag">{label}</h3>
@@ -101,7 +92,7 @@ export default async function Champion({ params }) {
                   <Hex id={a.id} />
                   <strong><AugmentName id={a.id} /></strong>
                   {grade(a.winRate)}
-                  <Stat {...a} />
+                  <Games games={a.games} />
                 </li>
               ))}
             </ol>
@@ -127,7 +118,7 @@ export default async function Champion({ params }) {
         {Object.entries(STYLES).map(([key, [label]]) => (
           <div key={key} data-style={key}>
             <p className="muted">Lõi thuộc lối {label.toLowerCase()} mà {c.name} thắng nhiều nhất. Từng lõi tính riêng, không phải combo.</p>
-            <AugmentList list={c.styles[key]} showRarity />
+            <AugmentList list={c.styles[key]} showRarity base={c.winRate} />
           </div>
         ))}
       </section>
@@ -187,12 +178,12 @@ export default async function Champion({ params }) {
 
       <section>
         <h2>Mọi lõi của {c.name}</h2>
-        <p className="muted">% thắng của {c.name} khi kết thúc trận có lõi đó.</p>
+        <p className="muted">Xếp từ hợp nhất với {c.name}. Chữ bậc so với tỉ lệ thắng trung bình của tướng.</p>
         <AugmentTable
           rarities={RARITY}
           rows={c.all.map(a => {
             const { name, desc, rarity } = site.augments[a.id];
-            return { ...a, name, desc, rarity, grade: gradeOf(a.winRate, c.winRate) };
+            return { id: a.id, games: a.games, name, desc, rarity, grade: gradeOf(a.winRate, c.winRate) };
           })}
         />
       </section>

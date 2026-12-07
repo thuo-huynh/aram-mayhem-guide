@@ -19,7 +19,7 @@ export default function AugmentTable({ rows, rarities }) {
       <p className="muted" role="status">{shown.length ? '' : 'Không có lõi nào phù hợp.'}</p>
       <table className="all">
         <thead>
-          <tr><th scope="col">Lõi</th><th scope="col">Bậc</th><th scope="col" className="num">Thắng</th></tr>
+          <tr><th scope="col">Lõi</th><th scope="col">Bậc</th><th scope="col" className="num">Số trận</th></tr>
         </thead>
         <tbody>
           {shown.map(a => (
@@ -40,7 +40,7 @@ export default function AugmentTable({ rows, rarities }) {
               </td>
               <td><span className={`grade ${a.grade.replace('+', 'p')}`}>{a.grade}</span></td>
               <td className="num">
-                <span className="stat"><b>{(a.winRate * 100).toFixed(1)}%</b><small>{a.games.toLocaleString('vi-VN')} trận</small></span>
+                <small>{a.games.toLocaleString('vi-VN')}</small>
               </td>
             </tr>
           ))}
