@@ -17,7 +17,7 @@ design/      artboard thiết kế
 docs/        tài liệu (HANDOFF.md, agents/)
 ```
 
-Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm run desktop` (chạy overlay khi phát triển) và `npm run desktop:build`.
+Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm run desktop` (chạy overlay khi phát triển), `npm run desktop:build` (chỉ file `.exe`) và `npm run desktop:package` (thêm bộ cài setup `.exe` và `.msi`).
 
 ## Tính năng
 
@@ -39,7 +39,7 @@ Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm r
 
 Chưa mở tải: overlay đang chờ Riot duyệt. Bấm **Watch → Custom → Releases** trên repo này để được báo khi có bản đầu tiên.
 
-Khi mở tải: vào mục [Releases](../../releases), tải file `aram-overlay.exe` và chạy trực tiếp, không cần cài. Windows SmartScreen có thể cảnh báo vì file chưa được ký số; bấm **More info → Run anyway**.
+Khi mở tải: vào mục [Releases](../../releases), tải bộ cài `ARAM-Hon-Loan-Overlay_..._x64-setup.exe` (cài cho tài khoản của bạn, không cần quyền admin, gỡ trong Settings → Apps). Bản `.msi` và bản chạy trực tiếp `aram-overlay.exe` cũng có sẵn. Windows SmartScreen có thể cảnh báo vì file chưa được ký số; bấm **More info → Run anyway**.
 
 ## Chính sách Riot
 

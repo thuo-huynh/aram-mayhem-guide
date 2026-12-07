@@ -168,7 +168,7 @@ Không có issue nào đang mở.
    - Cửa sổ trong suốt trên macOS cần bật `"macOSPrivateApi": true` trong `tauri.conf.json` (mục `app`).
    - Phím tắt `Ctrl+Shift+...` vẫn chạy trên Mac, nhưng người dùng Mac quen `Cmd`. Có thể dùng `CommandOrControl`.
    - Cần kiểm tra overlay có hiện được đè lên game LoL trên Mac không (cấp độ cửa sổ, Spaces, chế độ toàn màn hình).
-   - Đóng gói: `npx tauri build` ra `.app`/`.dmg`. Hiện `bundle.active` đang là `false`.
+   - Đóng gói: `npm run desktop:package` trên Mac sẽ ra `.app`/`.dmg`. `bundle.targets` hiện chỉ có `nsis` và `msi`, cần thêm `app`/`dmg`.
 
 ## 7. Lưu ý khi làm việc
 
@@ -177,5 +177,6 @@ Không có issue nào đang mở.
 - Đổi định dạng `overlay.json` thì phải sửa cả `apps/desktop/ui/main.js`, vì app đã phát hành vẫn đọc file trên web.
 - Commit lên nhánh `main` và push là Vercel tự deploy.
 - Phát hành bản overlay mới (trên Windows):
-  1. `npm run desktop:build`
-  2. `gh release create overlay-vX.Y.Z apps/desktop/src-tauri/target/release/aram-overlay.exe --prerelease`, hoặc dùng `gh release upload ... --clobber` để thay file của bản đang có.
+  1. Tăng `version` trong `apps/desktop/src-tauri/tauri.conf.json`.
+  2. `npm run desktop:package`: ra bộ cài `bundle/nsis/*-setup.exe` (cài cho người dùng hiện tại, không cần admin) và `bundle/msi/*.msi`, kèm `aram-overlay.exe` chạy trực tiếp, trong `apps/desktop/src-tauri/target/release/`. Tên publisher phải không dấu, vì MSI không nhận chữ tiếng Việt.
+  3. Đổi tên file cho khỏi dấu cách (ví dụ `ARAM-Hon-Loan-Overlay_X.Y.Z_x64-setup.exe`), rồi `gh release create overlay-vX.Y.Z <các file> --draft`. Chỉ bỏ `--draft` (hoặc `gh release edit ... --draft=false`) sau khi Riot duyệt.

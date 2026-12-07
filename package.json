@@ -1,14 +1,19 @@
 {
   "name": "aram-mayhem",
   "private": true,
-  "workspaces": ["apps/*"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "data": "npm run data -w apps/web",
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "test": "npm test -w apps/web",
     "desktop": "npm run tauri -w apps/desktop -- dev",
-    "desktop:build": "npm run tauri -w apps/desktop -- build --no-bundle"
+    "desktop:build": "npm run tauri -w apps/desktop -- build --no-bundle",
+    "desktop:package": "npm run tauri -w apps/desktop -- build"
   }
 }
