@@ -92,6 +92,20 @@
    "w": 1280,
    "h": 420,
    "title": "Overlay · trạng thái"
+  },
+  "LandingDesktop.dc.html": {
+   "x": 0,
+   "y": 5240,
+   "w": 1280,
+   "h": 4640,
+   "title": "Giới thiệu · máy tính"
+  },
+  "Landing.dc.html": {
+   "x": 1360,
+   "y": 5240,
+   "w": 390,
+   "h": 6200,
+   "title": "Giới thiệu · điện thoại"
   }
  },
  "createdOnFiles": {
@@ -117,6 +131,13 @@
    "text": "Overlay trong game (app Windows)",
    "kind": "title1",
    "maxW": 2640
+  },
+  "landing": {
+   "x": 0,
+   "y": 5000,
+   "text": "Trang giới thiệu (/gioi-thieu)",
+   "kind": "title1",
+   "maxW": 2640
   }
  },
  "order": [
@@ -130,7 +151,9 @@
   "TierListDesktop.dc.html",
   "AugmentsDesktop.dc.html",
   "OverlayGame.dc.html",
-  "OverlayStates.dc.html"
+  "OverlayStates.dc.html",
+  "LandingDesktop.dc.html",
+  "Landing.dc.html"
  ],
  "pages": [
   {
