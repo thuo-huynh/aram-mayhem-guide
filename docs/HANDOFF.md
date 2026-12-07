@@ -156,7 +156,7 @@ Chưa thử:
 - Chọn tướng thật trong client và một trận thật.
 - Các phím tắt trong lúc đang chơi.
 
-Không có issue nào đang mở.
+Issue đang mở: #18 (lỗi: overlay hiện build ở mọi hàng chờ), #19 (ý tưởng: lọc theo phân khúc), #20 (câu hỏi: mở rộng chế độ khác). Thuật ngữ xem `GLOSSARY.md`, quyết định lớn xem `docs/adr/`.
 
 ## 6. Việc có thể làm tiếp
 
