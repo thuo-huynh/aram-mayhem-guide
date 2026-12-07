@@ -17,7 +17,7 @@ export const championIndex = site.champions
 export function Nav({ active }) {
   return (
     <nav className="nav" aria-label="Mục chính">
-      {[['/', 'Tướng'], ['/xep-hang', 'Xếp hạng'], ['/loi', 'Lõi']].map(([href, label]) => (
+      {[['/', 'Tướng'], ['/xep-hang', 'Xếp hạng'], ['/loi', 'Lõi'], ['/gioi-thieu', 'Giới thiệu']].map(([href, label]) => (
         <Link key={href} href={href} aria-current={active === href ? 'page' : undefined}>{label}</Link>
       ))}
       <Switcher champions={championIndex} />

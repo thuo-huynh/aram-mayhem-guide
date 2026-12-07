@@ -2,8 +2,8 @@
 
 Hướng dẫn chọn lõi và lên đồ cho chế độ ARAM Hỗn Loạn, gồm hai phần:
 
-- **Web** (Next.js, web tĩnh): https://aram-mayhem-guide.vercel.app
-- **Overlay cho Windows** (Tauri): hiện build của tướng đang chơi đè lên game, khỏi alt-tab. Mã nguồn trong [`apps/desktop/`](apps/desktop/README.md).
+- **Web** (Next.js, web tĩnh): https://aram-mayhem-guide.vercel.app. Trang giới thiệu: https://aram-mayhem-guide.vercel.app/gioi-thieu
+- **Overlay cho Windows và macOS** (Tauri, sắp ra mắt): hiện build của tướng đang chơi đè lên game, khỏi alt-tab. Mã nguồn trong [`apps/desktop/`](apps/desktop/README.md).
 
 ## Cấu trúc thư mục
 
@@ -37,11 +37,9 @@ Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm r
 
 ## Tải overlay
 
-Vào mục [Releases](../../releases) và tải file `aram-overlay.exe` của bản mới nhất. File chạy được ngay, không cần cài đặt.
+Chưa mở tải: overlay đang chờ Riot duyệt. Bấm **Watch → Custom → Releases** trên repo này để được báo khi có bản đầu tiên.
 
-Windows SmartScreen có thể cảnh báo vì file chưa được ký số. Bấm **More info → Run anyway** để chạy.
-
-App hiện chỉ dùng để thử cá nhân, cho đến khi được Riot duyệt.
+Khi mở tải: vào mục [Releases](../../releases), tải file `aram-overlay.exe` và chạy trực tiếp, không cần cài. Windows SmartScreen có thể cảnh báo vì file chưa được ký số; bấm **More info → Run anyway**.
 
 ## Chính sách Riot
 
@@ -88,12 +86,15 @@ GitHub Actions (`.github/workflows/refresh.yml`) gọi một Deploy Hook của V
 2. Trên GitHub: repo → Settings → Secrets and variables → Actions → New repository secret. Đặt tên `VERCEL_DEPLOY_HOOK`, giá trị là địa chỉ vừa chép. Không dán địa chỉ này vào code hay chat: ai có nó đều kích hoạt build được.
 3. Thử ngay: tab Actions → Refresh data → Run workflow, rồi xem bản deploy mới trên Vercel.
 
+Với repo công khai, GitHub tự tắt lịch chạy nếu repo không có hoạt động nào trong 60 ngày. Khi đó vào tab Actions → Refresh data → **Enable workflow** để bật lại.
+
 ## Lối chơi
 
 Nhãn lối chơi được đoán từ tên và mô tả của lõi, trong file `apps/web/lib/styles.mjs`. Nếu một lõi bị gắn sai hoặc thiếu nhãn, thêm nó vào `OVERRIDES` trong file đó, rồi chạy lại `npm run data`.
 
 ## Nguồn và giấy phép
 
+- Mã nguồn: giấy phép [MIT](LICENSE).
 - Số liệu: aramhex-data, giấy phép CC BY-NC 4.0. **Không được dùng cho mục đích thương mại** (không quảng cáo, không nhận donate).
 - Tên và hình: Data Dragon và CommunityDragon. Hình ảnh © Riot Games. Dự án không liên kết với Riot Games.
 

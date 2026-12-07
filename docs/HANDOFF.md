@@ -11,9 +11,9 @@ Cập nhật lần cuối: 2026-12-07.
 | Phần | Công nghệ | Ở đâu |
 |---|---|---|
 | Web | Next.js 16, React 19, xuất web tĩnh (`output: 'export'`) | https://aram-mayhem-guide.vercel.app, mã ở thư mục gốc |
-| Overlay | Tauri v2 (Rust) + HTML/JS thuần, **chỉ Windows** | `apps/desktop/`, file `.exe` trong GitHub Releases (`overlay-v0.1.0`, bản thử) |
+| Overlay | Tauri v2 (Rust) + HTML/JS thuần, **Windows** (bản macOS đang làm, cùng mã nguồn) | `apps/desktop/`, file `.exe` trong GitHub Releases (`overlay-v0.1.0`, đang để **bản nháp** nên chỉ chủ repo thấy) |
 
-Repo `thuo-huynh/aram-mayhem-guide` là **riêng tư** và phải giữ riêng tư.
+Repo `thuo-huynh/aram-mayhem-guide` là **công khai**, mã nguồn theo giấy phép MIT (file `LICENSE`). Không commit bí mật nào vào repo.
 
 ## 2. Quy tắc bắt buộc (không được phá)
 
@@ -29,7 +29,7 @@ Người dùng đã gửi ảnh chụp chính sách của Riot, và các điểm
 - Tỉ lệ thắng của **tướng** thì được phép hiện.
 - Không đọc ba thẻ lõi đang được mời chọn trong trận, không gợi ý "nên lấy", không làm gì kiểu ra quyết định thay người chơi. Công cụ chọn lõi trước đây ("picker") đã bị xóa vì lý do này; đừng làm lại.
 - Overlay chỉ hiện dữ liệu tĩnh, là những gì người chơi đã xem được trước trận. Không đọc bộ nhớ game, không đổi theo diễn biến trận.
-- Overlay chỉ để người dùng tự thử trên máy mình, cho đến khi đăng ký và được Riot duyệt. Đừng quảng bá hay phát công khai.
+- Overlay chưa phát cho người khác cho đến khi đăng ký và được Riot duyệt. Release `overlay-v0.1.0` đang để bản nháp (draft); chỉ chuyển sang công khai sau khi Riot duyệt. Trang giới thiệu ghi Windows và macOS là "Sắp ra mắt", chưa có nút tải.
 
 ### Giấy phép dữ liệu
 
@@ -78,6 +78,7 @@ Bước `npm run data` dừng lại báo lỗi khi:
   - `/tuong/[slug]`: trang tướng.
   - `/loi`, `/loi/[id]`: trang lõi.
   - `/xep-hang`: bảng xếp hạng.
+  - `/gioi-thieu`: trang giới thiệu (landing) cho web, Windows và macOS. Mã ở `app/gioi-thieu/`, CSS riêng trong `landing.css`, thiết kế ở artboard Landing trong canvas.
 - `.github/workflows/refresh.yml`: chạy mỗi ngày lúc 22:00 UTC (05:00 giờ Việt Nam), gọi Deploy Hook để Vercel build lại với số liệu mới.
 
 ### Overlay (`apps/desktop/`)
@@ -113,7 +114,7 @@ Bước `npm run data` dừng lại báo lỗi khi:
 
 ```
 brew install node@22 gh            # hoặc dùng nvm
-gh auth login                      # tài khoản thuo-huynh, cần quyền vào repo riêng tư
+gh auth login                      # tài khoản thuo-huynh
 gh repo clone thuo-huynh/aram-mayhem-guide
 cd aram-mayhem-guide
 npm install
