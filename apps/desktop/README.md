@@ -20,11 +20,10 @@ Không đọc 3 thẻ đang được đưa ra, không gợi ý "nên lấy", kh�
 Cần Rust (rustup) và Visual Studio Build Tools (C++).
 
 ```
-cd desktop
-npm install
-npx tauri dev
+npm install        # ở thư mục gốc của repo
+npm run desktop
 ```
 
 Thử khi không có trận: đặt `ARAM_FAKE_CHAMPION=Alistar`. Đổi nguồn số liệu: `ARAM_DATA_URL=http://localhost:3000/overlay.json` (sau `npm run data` và `npm run dev` ở thư mục gốc). Mặc định app đọc `overlay.json` trên web công khai.
 
-Test: `cargo test` trong `desktop/src-tauri`.
+Test: `cargo test` trong `apps/desktop/src-tauri`.

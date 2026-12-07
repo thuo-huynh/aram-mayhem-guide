@@ -1,19 +1,14 @@
 {
-  "name": "aram-mayhem-guide",
+  "name": "aram-mayhem",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
+  "workspaces": ["apps/*"],
+  "engines": { "node": ">=22" },
   "scripts": {
-    "data": "node scripts/data.mjs",
-    "dev": "next dev",
-    "build": "node scripts/data.mjs && next build",
-    "test": "node --test lib/build.test.mjs"
-  },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "data": "npm run data -w apps/web",
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "test": "npm test -w apps/web",
+    "desktop": "npm run tauri -w apps/desktop -- dev",
+    "desktop:build": "npm run tauri -w apps/desktop -- build --no-bundle"
   }
 }

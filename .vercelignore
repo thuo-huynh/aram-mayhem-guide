@@ -1,4 +1,5 @@
 design
 docs
-public/img
-data
+apps/desktop
+apps/web/public/img
+apps/web/data

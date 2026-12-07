@@ -1,5 +1,5 @@
 {
-  "name": "aram-overlay",
+  "name": "desktop",
   "private": true,
   "scripts": {
     "tauri": "tauri"

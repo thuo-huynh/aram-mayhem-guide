@@ -3,7 +3,21 @@
 Hướng dẫn chọn lõi và lên đồ cho chế độ ARAM Hỗn Loạn, gồm hai phần:
 
 - **Web** (Next.js, web tĩnh): https://aram-mayhem-guide.vercel.app
-- **Overlay cho Windows** (Tauri): hiện build của tướng đang chơi đè lên game, khỏi alt-tab. Mã nguồn trong [`desktop/`](desktop/README.md).
+- **Overlay cho Windows** (Tauri): hiện build của tướng đang chơi đè lên game, khỏi alt-tab. Mã nguồn trong [`apps/desktop/`](apps/desktop/README.md).
+
+## Cấu trúc thư mục
+
+Một repo, nhiều app (npm workspaces, bố cục `apps/` theo ví dụ [with-npm](https://github.com/vercel/turborepo/tree/main/examples/with-npm) của Turborepo):
+
+```
+apps/
+  web/       Next.js: trang web và bước lấy dữ liệu (lib/, scripts/)
+  desktop/   Tauri: overlay. Cùng mã nguồn build ra bản Windows và macOS
+design/      artboard thiết kế
+docs/        tài liệu (HANDOFF.md, agents/)
+```
+
+Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm run desktop` (chạy overlay khi phát triển) và `npm run desktop:build`.
 
 ## Tính năng
 
@@ -41,17 +55,17 @@ Dự án tuân theo chính sách dành cho ứng dụng bên thứ ba của Riot
 
 ```
 npm install
-npm run data   # lấy số liệu, tải hình (khoảng 40 MB), tạo public/overlay.json
+npm run data   # lấy số liệu, tải hình (khoảng 40 MB), tạo apps/web/public/overlay.json
 npm run dev    # http://localhost:3000
 npm test
 ```
 
-Cách chạy và build overlay: xem [`desktop/README.md`](desktop/README.md).
+Cách chạy và build overlay: xem [`apps/desktop/README.md`](apps/desktop/README.md).
 
 ## Cập nhật khi game ra bản mới
 
 1. Chờ [aramhex-data](https://github.com/czgreat/aramhex-data) có bản mới (`latest.json`).
-2. Xóa `public/img/` để tải lại hình (hình đã có sẽ không được tải lại).
+2. Xóa `apps/web/public/img/` để tải lại hình (hình đã có sẽ không được tải lại).
 3. Chạy `npm run data`. Xem các dòng cảnh báo, số lõi thiếu mô tả và dòng `images: x/y`. Bước này dừng lại báo lỗi nếu thiếu quá 10% dữ liệu hoặc có hình tải hỏng.
 4. Chạy `npm run dev`, mở vài trang tướng để kiểm tra.
 5. Deploy lại. Số phiên bản ở chân trang tự đổi theo dữ liệu.
@@ -76,7 +90,7 @@ GitHub Actions (`.github/workflows/refresh.yml`) gọi một Deploy Hook của V
 
 ## Lối chơi
 
-Nhãn lối chơi được đoán từ tên và mô tả của lõi, trong file `lib/styles.mjs`. Nếu một lõi bị gắn sai hoặc thiếu nhãn, thêm nó vào `OVERRIDES` trong file đó, rồi chạy lại `npm run data`.
+Nhãn lối chơi được đoán từ tên và mô tả của lõi, trong file `apps/web/lib/styles.mjs`. Nếu một lõi bị gắn sai hoặc thiếu nhãn, thêm nó vào `OVERRIDES` trong file đó, rồi chạy lại `npm run data`.
 
 ## Nguồn và giấy phép
 
