@@ -4,11 +4,72 @@ mod lcu;
 mod live;
 mod view;
 
-use tauri::{Emitter, Manager, PhysicalPosition};
-use tauri_plugin_window_state::{AppHandleExt, StateFlags};
+use std::sync::Mutex;
+use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition};
+use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_global_shortcut::{Code, Modifiers, Shortcut, ShortcutState};
+use tauri_plugin_opener::OpenerExt;
+use tauri_plugin_window_state::{AppHandleExt, StateFlags};
+use view::View;
 
 const DATA_URL: &str = "https://aram-mayhem-guide.vercel.app/overlay.json";
+const SITE_URL: &str = "https://aram-mayhem-guide.vercel.app";
+
+/// Steps the shared view (hotkeys and the tray both change it) and tells the page.
+fn change_view(app: &AppHandle, step: impl FnOnce(View) -> View) -> View {
+    let state = app.state::<Mutex<View>>();
+    let mut current = state.lock().unwrap_or_else(|e| e.into_inner());
+    *current = step(*current);
+    let _ = app.emit("view", *current);
+    *current
+}
+
+/// Moving a hidden overlay makes no sense: bring the full one back first.
+fn toggle_edit(app: &AppHandle) {
+    change_view(app, |v| if v == View::Hidden { View::Full } else { v });
+    let _ = app.emit("toggle-edit", ());
+}
+
+fn tray(app: &tauri::App) -> tauri::Result<()> {
+    let autostart = app.autolaunch().is_enabled().unwrap_or(false);
+    let show = MenuItem::with_id(app, "show", "Ẩn / Hiện", true, None::<&str>)?;
+    let edit = MenuItem::with_id(app, "edit", "Chỉnh vị trí", true, None::<&str>)?;
+    let site = MenuItem::with_id(app, "site", "Mở web", true, None::<&str>)?;
+    let start = CheckMenuItem::with_id(app, "autostart", "Khởi động cùng Windows", true, autostart, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Thoát", true, None::<&str>)?;
+    let (sep1, sep2) = (PredefinedMenuItem::separator(app)?, PredefinedMenuItem::separator(app)?);
+    let menu = Menu::with_items(app, &[&show, &edit, &site, &sep1, &start, &sep2, &quit])?;
+    TrayIconBuilder::new()
+        .icon(app.default_window_icon().cloned().expect("app icon"))
+        .tooltip("ARAM Hỗn Loạn")
+        .menu(&menu)
+        .show_menu_on_left_click(false)
+        .on_menu_event(move |app, event| match event.id().as_ref() {
+            "show" => { change_view(app, View::toggle); }
+            "edit" => toggle_edit(app),
+            "site" => { let _ = app.opener().open_url(SITE_URL, None::<&str>); }
+            "autostart" => {
+                let launch = app.autolaunch();
+                let on = launch.is_enabled().unwrap_or(false);
+                let _ = if on { launch.disable() } else { launch.enable() };
+                let _ = start.set_checked(launch.is_enabled().unwrap_or(!on));
+            }
+            "quit" => {
+                let _ = app.save_window_state(StateFlags::all());
+                app.exit(0);
+            }
+            _ => {}
+        })
+        .on_tray_icon_event(|tray, event| {
+            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
+                change_view(tray.app_handle(), View::toggle);
+            }
+        })
+        .build(app)?;
+    Ok(())
+}
 
 /// The overlay data, fetched here because the page itself may not read another origin.
 /// Returns the url too, so the page can load images from the same site.
@@ -48,10 +109,11 @@ fn main() {
     );
 
     // The window stays open while "hidden": the page draws nothing, and clicks pass through anyway.
-    let view = std::sync::Mutex::new(view::View::Full);
-
     tauri::Builder::default()
+        .manage(Mutex::new(View::Full))
         .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_autostart::Builder::new().build())
+        .plugin(tauri_plugin_opener::init())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_shortcuts([cycle_view, style, edit, opacity])
@@ -60,22 +122,14 @@ fn main() {
                     if event.state() != ShortcutState::Pressed {
                         return;
                     }
-                    let Some(window) = app.get_webview_window("main") else { return };
-                    let mut current = view.lock().unwrap_or_else(|e| e.into_inner());
                     if *shortcut == cycle_view {
-                        *current = current.next();
-                        let _ = window.emit("view", *current);
+                        change_view(app, View::next);
                     } else if *shortcut == style {
-                        let _ = window.emit("cycle-style", ());
+                        let _ = app.emit("cycle-style", ());
                     } else if *shortcut == opacity {
-                        let _ = window.emit("cycle-opacity", ());
+                        let _ = app.emit("cycle-opacity", ());
                     } else if *shortcut == edit {
-                        // Moving a hidden overlay makes no sense: bring the full one back first.
-                        if *current == view::View::Hidden {
-                            *current = view::View::Full;
-                            let _ = window.emit("view", *current);
-                        }
-                        let _ = window.emit("toggle-edit", ());
+                        toggle_edit(app);
                     }
                 })
                 .build(),
@@ -94,6 +148,7 @@ fn main() {
                 }
             }
             window.set_ignore_cursor_events(true)?;
+            tray(app)?;
             tauri::async_runtime::spawn(live::watch(app.handle().clone()));
             Ok(())
         })

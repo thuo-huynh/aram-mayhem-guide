@@ -86,6 +86,8 @@ Bước `npm run data` dừng lại báo lỗi khi:
 - `src-tauri/src/main.rs`:
   - Cửa sổ trong suốt, luôn nằm trên cùng, chuột bấm xuyên qua (trừ khi đang ở chế độ chỉnh).
   - Phím tắt toàn cục: `Ctrl+Shift+A` (đổi kiểu hiển thị), `Ctrl+Shift+S` (đổi lối chơi), `Ctrl+Shift+D` (chế độ chỉnh), `Ctrl+Shift+F` (độ đậm nền khung, lưu trong `localStorage`).
+  - Khay hệ thống (`tray()` trong `main.rs`): ẩn/hiện, chỉnh vị trí, mở web, khởi động cùng Windows (`tauri-plugin-autostart`), thoát.
+  - Chế độ chơi: `lcu::mode` đọc `/lol-gameflow/v1/session`; chỉ `KIWI` (ARAM Hỗn Loạn) mới hiện build, chế độ khác trang chỉ báo ngắn (sự kiện `other-mode`).
   - Lệnh `overlay_data` tải `overlay.json` từ phía Rust.
 - `src-tauri/src/live.rs`: mỗi 3 giây xác định tướng đang chơi.
   - Ưu tiên Live Client Data API `https://127.0.0.1:2999/liveclientdata` (khi đang trong trận).
@@ -156,7 +158,7 @@ Chưa thử:
 - Chọn tướng thật trong client và một trận thật.
 - Các phím tắt trong lúc đang chơi.
 
-Issue đang mở: #18 (lỗi: overlay hiện build ở mọi hàng chờ), #19 (ý tưởng: lọc theo phân khúc), #20 (câu hỏi: mở rộng chế độ khác). Thuật ngữ xem `GLOSSARY.md`, quyết định lớn xem `docs/adr/`.
+Issue đang mở: #19 (ý tưởng: lọc theo phân khúc). #20 (mở rộng chế độ khác) đã đóng: giữ tập trung ARAM Hỗn Loạn. Thuật ngữ xem `GLOSSARY.md`, quyết định lớn xem `docs/adr/`.
 
 ## 6. Việc có thể làm tiếp
 

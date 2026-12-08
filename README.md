@@ -34,6 +34,8 @@ Lệnh ở thư mục gốc: `npm run data | dev | build | test` cho web, `npm r
   - `Ctrl+Shift+S`: đổi lối chơi.
   - `Ctrl+Shift+D`: bật chế độ chỉnh. Ở chế độ này kéo được overlay đi chỗ khác, và rê chuột lên lõi để xem mô tả.
   - `Ctrl+Shift+F`: đổi độ đậm của nền khung (75% → 55% → 95%), app nhớ mức đã chọn.
+- Chỉ hiện build ở ARAM Hỗn Loạn. Ở chế độ khác (Xếp hạng, ARAM thường…) overlay chỉ báo "Chỉ hỗ trợ ARAM Hỗn Loạn" rồi ẩn.
+- Biểu tượng ở khay hệ thống: bấm trái để ẩn/hiện; bấm phải mở menu Ẩn/Hiện, Chỉnh vị trí, Mở web, Khởi động cùng Windows, Thoát.
 - Game phải để chế độ **Borderless** (không viền); overlay không hiện được trên chế độ Fullscreen.
 
 ## Tải overlay

@@ -56,6 +56,9 @@ pub async fn watch(app: AppHandle) {
             },
         };
         let _ = app.emit("champion", hold.update(seen));
+        // Only ARAM Mayhem has builds; the page hides them in any other mode. Unknown (client closed) changes nothing.
+        let other_mode = fake.is_none() && crate::lcu::mode(&client).await.is_some_and(|m| m != crate::lcu::MAYHEM);
+        let _ = app.emit("other-mode", other_mode);
         tokio::time::sleep(Duration::from_secs(3)).await;
     }
 }

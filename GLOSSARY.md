@@ -16,6 +16,10 @@ _Avoid_: ARAM cổ điển
 Loại trận người chơi xếp vào trong client, mỗi loại có một mã riêng (ví dụ Đơn/Đôi, Linh Hoạt, ARAM Hỗn Loạn). Là căn cứ để biết người chơi có đang ở ARAM Hỗn Loạn không.
 _Avoid_: queue, mode (khi đang nói về loại trận trong client)
 
+**Ghế dự bị**:
+Những tướng đồng đội đã đổi ra trong lúc chọn tướng ARAM, người chơi có thể lấy về.
+_Avoid_: bench, hàng chờ (đã dùng cho loại trận)
+
 **Xếp hạng**:
 Hàng chờ tính điểm hạng ở Summoner's Rift (Đơn/Đôi, Linh Hoạt).
 _Avoid_: rank (khi đang nói về hàng chờ), đánh rank

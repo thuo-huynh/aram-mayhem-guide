@@ -55,12 +55,38 @@ fn install_dir() -> Option<std::path::PathBuf> {
     std::env::var("ARAM_LOL_DIR").ok().map(Into::into)
 }
 
-/// The numeric key of the champion the player holds in champion select, if the client is open and in one.
-pub async fn current(client: &reqwest::Client) -> Option<i64> {
+/// The game mode ARAM Mayhem reports, for every one of its queues (normal, custom, tournament).
+pub const MAYHEM: &str = "KIWI";
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Gameflow {
+    #[serde(default)]
+    game_data: Option<GameData>,
+}
+
+#[derive(Deserialize)]
+struct GameData {
+    queue: Queue,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Queue {
+    #[serde(default)]
+    game_mode: String,
+}
+
+/// The game mode of the lobby, queue or game the player is in; none when idle in the client.
+pub fn game_mode(flow: &Gameflow) -> Option<String> {
+    flow.game_data.as_ref().map(|d| d.queue.game_mode.clone()).filter(|m| !m.is_empty())
+}
+
+async fn get<T: serde::de::DeserializeOwned>(client: &reqwest::Client, path: &str) -> Option<T> {
     let lockfile = std::fs::read_to_string(install_dir()?.join("lockfile")).ok()?;
     let (port, password) = parse_lockfile(&lockfile)?;
-    let session: Session = client
-        .get(format!("https://127.0.0.1:{port}/lol-champ-select/v1/session"))
+    client
+        .get(format!("https://127.0.0.1:{port}{path}"))
         .basic_auth("riot", Some(password))
         .send()
         .await
@@ -69,8 +95,17 @@ pub async fn current(client: &reqwest::Client) -> Option<i64> {
         .ok()?
         .json()
         .await
-        .ok()?;
-    my_champion(&session)
+        .ok()
+}
+
+/// The numeric key of the champion the player holds in champion select, if the client is open and in one.
+pub async fn current(client: &reqwest::Client) -> Option<i64> {
+    my_champion(&get(client, "/lol-champ-select/v1/session").await?)
+}
+
+/// The current game mode from the client, which keeps answering during the game itself.
+pub async fn mode(client: &reqwest::Client) -> Option<String> {
+    game_mode(&get(client, "/lol-gameflow/v1/session").await?)
 }
 
 #[cfg(test)]
@@ -91,6 +126,15 @@ mod tests {
         )
         .unwrap();
         assert_eq!(my_champion(&session), Some(12));
+    }
+
+    #[test]
+    fn reads_the_game_mode() {
+        let flow: Gameflow = serde_json::from_str(r#"{"phase":"Matchmaking","gameData":{"queue":{"id":2400,"gameMode":"KIWI"}}}"#).unwrap();
+        assert_eq!(game_mode(&flow).as_deref(), Some(MAYHEM));
+        let idle: Gameflow = serde_json::from_str(r#"{"phase":"None","gameData":{"queue":{"id":-1,"gameMode":""}}}"#).unwrap();
+        assert_eq!(game_mode(&idle), None);
+        assert_eq!(game_mode(&serde_json::from_str::<Gameflow>("{}").unwrap()), None);
     }
 
     #[test]

@@ -1,12 +1,12 @@
 // Overlay page. In the app, Tauri feeds it the data and the current champion.
-// In a plain browser (for checking the layout): ?data=<overlay.json url>&champion=Alistar, and "a" / "s" / "d" keys.
+// In a plain browser (for checking the layout): ?data=<overlay.json url>&champion=Alistar[&mode=other], and "a" / "s" / "d" / "f" keys.
 {
   const tauri = window.__TAURI__;
   const params = new URLSearchParams(location.search);
   const app = document.getElementById('app');
   const RARITY_ORDER = ['prismatic', 'gold', 'silver'];
   const RARITY_NAME = { silver: 'Bạc', gold: 'Vàng', prismatic: 'Kim Cương' };
-  const state = { data: null, base: '', champion: params.get('champion'), editing: false, error: null, view: 'full', toast: false, notice: '' };
+  const state = { data: null, base: '', champion: params.get('champion'), editing: false, error: null, view: 'full', toast: false, notice: '', otherMode: params.get('mode') === 'other' };
   let toastTimer, noticeTimer;
 
   // How solid the panel background is. Lighter lets more of the game show through; the player picks with Ctrl+Shift+F.
@@ -51,6 +51,11 @@
     const hint = (state.editing ? '<div class="edit-hint">Kéo để đặt · rê lên lõi để xem mô tả · Enter để xong</div>' : '')
       + (state.notice ? `<div class="pill">${esc(state.notice)}</div>` : '');
     // "Hidden" leaves the window open but empty; a short notice says how to bring it back.
+    // Builds are for ARAM Mayhem only: in any other mode show nothing but a short notice.
+    if (state.otherMode && !state.editing) {
+      app.innerHTML = hint;
+      return;
+    }
     if (state.view === 'hidden' && !state.editing) {
       app.innerHTML = state.toast ? '<div class="pill">Đã ẩn · <b>Ctrl+Shift+A</b> để hiện</div>' : '';
       return;
@@ -116,10 +121,21 @@
     opacity = OPACITY[(OPACITY.indexOf(opacity) + 1) % OPACITY.length];
     document.documentElement.style.setProperty('--alpha', opacity);
     try { localStorage.setItem('opacity', opacity); } catch { /* not kept */ }
-    state.notice = `Nền khung: ${Math.round(opacity * 100)}%`;
+    showNotice(`Nền khung: ${Math.round(opacity * 100)}%`, 1500);
+  }
+
+  function showNotice(text, ms) {
+    state.notice = text;
     clearTimeout(noticeTimer);
-    noticeTimer = setTimeout(() => { state.notice = ''; render(); }, 1500);
+    noticeTimer = setTimeout(() => { state.notice = ''; render(); }, ms);
     render();
+  }
+
+  function setOtherMode(other) {
+    if (other === state.otherMode) return;
+    state.otherMode = other;
+    if (other) showNotice('Chỉ hỗ trợ ARAM Hỗn Loạn', 4000);
+    else render();
   }
 
   function setView(view) {
@@ -177,6 +193,7 @@
     tauri.event.listen('champion', e => { if (e.payload !== state.champion) { state.champion = e.payload; render(); } });
     tauri.event.listen('cycle-style', cycleStyle);
     tauri.event.listen('cycle-opacity', cycleOpacity);
+    tauri.event.listen('other-mode', e => setOtherMode(e.payload));
     tauri.event.listen('view', e => setView(e.payload));
     tauri.event.listen('toggle-edit', () => setEditing(!state.editing));
   }
